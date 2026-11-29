@@ -82,7 +82,8 @@ Motivation
 Faktorielle Validität des BDI-II nach @hautzinger2006
 
 \footnotesize
-"In der Untersuchung von @beck1996 legten *Scree-Tests* aus *explorativen Faktorenanalysen*
+"In der Untersuchung von @beck1996 legten *Scree-Tests* aus
+*exploratorischen Faktorenanalysen*
 sowohl für die Patientenstichprobe als auch für die Studentenstichprobe die *Extraktion*
 zweier Faktoren nahe. Nach parallel durchgeführten *Hauptachsenanalysen* mit anschließender
 *obliquer (Promax-)Rotation* resultierte für die Patientenstichprobe ein Faktor, den
@@ -135,14 +136,14 @@ Klassische und aktuelle Anwendungsszenarien
 Varianten im psychologischen Sprachgebrauch
 
 \footnotesize
-Explorative Faktorenanalyse (EFA)
+Exploratorische Faktorenanalyse (EFA)
 \vspace{-1mm}
 
 * Datengetriebenes, eher prinzipienfreies und intuitiv geleitetes Inspirationsverfahren
 * Fokus auf der numerische Behandlung von Stichprobenkovarianzmatrizen
 
 \vspace{-2mm}
-Konfirmative Faktorenanalyse (CFA)
+Konfirmatorische Faktorenanalyse (CFA)
 \vspace{-1mm}
 
 * Moderneres Verfahren mit expliziter probabilistischer Modellspezifikation
@@ -152,7 +153,7 @@ Konfirmative Faktorenanalyse (CFA)
 Strukturgleichungsmodelle (SEM)
 \vspace{-1mm}
 
-* Generalisierte konfirmative Faktorenanalyse mit Faktoreninteraktion
+* Generalisierte konfirmatorische Faktorenanalyse mit Faktoreninteraktion
 * Linearer Spezialfall genereller probabilistischer Modelle
 
 
@@ -178,20 +179,23 @@ Weiterentwicklung statistischer Modelle (ab Mitte des 20. Jahrhunderts)
 * @joreskog1970 initiiert die Generalisierung zu Strukturgleichungsmodelle (vgl. @bollen1989)
 * Weitere Generalisierungen (vgl. z.B. @mulaik2010 oder @bartholomew2011)
 
-Software Periode (1970 - heute)
+Software-Periode (1970 - heute)
 \vspace{-1mm}
 
 * [\textcolor{blue}{lisrel}](https://ssicentral.com/index.php/products/lisrel/) (kommerziell, proprietär) nach @joreskog1970
 * [\textcolor{blue}{mPlus}](https://www.statmodel.com/) (kommerziell, proprietär) nach @muthen1998
+* [\textcolor{blue}{psych}](https://personality-project.org/r/psych/)
+  (gratis, quelloffen) nach @revelle2024
 * [\textcolor{blue}{lavaan}](https://lavaan.ugent.be/) (gratis, quelloffen) nach @rosseel2012
-* $\Rightarrow$ Faktorenanalyse jeweils als Spezialfall von Strukturgleichungsmodellen
+* In LISREL, Mplus und lavaan ist Faktorenanalyse ein Spezialfall von
+  Strukturgleichungsmodellen.
 
 
 # Grundlagen
 \small
 Datenanalyseansätze in der angewandten Faktorenanalyseliteratur
 
-Explorativer Ansatz ("Exploratorische Faktorenanalyse")
+Exploratorischer Ansatz ("Exploratorische Faktorenanalyse")
 \footnotesize
 
 * Annahme eines normalverteilungsfreien Faktorenanalysemodells
@@ -584,7 +588,7 @@ Bemerkungen
 \begin{itemize}
 \item Wir verzichten auf einen formalen Beweis.
 \item Das Populationsmodell der Faktorenanalyse ist analog zum Populationsmodell
-einer Testmessung der klassischen Testtheorie.
+einer Testmessung.
 \item Die Bedingtheit der Verteilung von $y$ auf $x$ erschließt sich aus datengenerativer Sicht wie folgt:
 \begin{enumerate}
 \footnotesize
@@ -1216,7 +1220,7 @@ folgt außerdem, dass sich Gesamtvarianz, Kommunalitäten und Spezifitäten bei
 orthogonaler Transformation nicht ändern.
 
 
-<!-- #
+#
 \vfill
 \setstretch{2.2}
 \large
@@ -1242,7 +1246,7 @@ Selbstkontrollfragen
 
 * Geschätzt werden $L$ und $\Psi$ bei einer vorgegebenen Faktorenanzahl $p$.
 * Beide Verfahren nutzen die Stichprobenkovarianz- oder Stichprobenkorrelationsmatrix.
-* Maximum-Likelihood-Schätzug erfordert bekanntlich Verteilungsannahmen und entfällt hier.
+* Maximum-Likelihood-Schätzung erfordert bekanntlich Verteilungsannahmen und entfällt hier.
 
 \vspace{1mm}
 \small
@@ -1552,8 +1556,8 @@ p         = 2                                                           # Faktor
 C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
 EA        = eigen(C)                                                    # Eigenanalyse von C
 lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
-Q_p       = EA$vectors[,1:p]                                            # p zugehörige Eigenvektoren von C
-L_hat     = Q_p %*% diag(sqrt(lambda_p))                                # Faktorladungsmatrixschätzer
+Q_p       = EA$vectors[, 1:p, drop = FALSE]                             # p zugehörige Eigenvektoren von C
+L_hat     = Q_p %*% diag(sqrt(lambda_p), nrow = p)                      # Faktorladungsmatrixschätzer
 Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
 V_j_hat   = diag(C)                                                     # Itemvarianzschätzer
 h2_j_hat  = rowSums(L_hat^2)                                            # Kommunalitätsschätzer
@@ -1575,7 +1579,7 @@ Anwendungsbeispiel
 library(latex2exp)
 library(plot.matrix)
 library(RColorBrewer)
-pdf(
+cairo_pdf(
 file        = "4-Abbildungen/gdt-4-bdi-L-hat-Psi-hat.pdf",
 width       = 11,
 height      = 7)
@@ -1651,7 +1655,7 @@ dev.off()
 ```{r, echo = FALSE, out.width = "85%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-bdi-L-hat-Psi-hat.pdf")
 ``` 
--->
+
 
 <!--
 IHAF vorläufig auskommentiert. Zur Reaktivierung auch eval/include der
