@@ -535,7 +535,8 @@ Dann heißt \eqref{eq:fam} \textit{Faktorenanalysemodell in struktureller Form}.
 \footnotesize
 Bemerkungen
 
-* Die $j = 1,..., m$ Komponenten von $y$ modellieren  *Itemscores* eines psychologischen Tests einer Testperson.
+* Die $j = 1,..., m$ Komponenten von $y$ modellieren *Itemwerte* eines
+  psychologischen Tests einer Testperson.
 
 * Die $k = 1,...,p$ Komponenten von $x$ werden manchmal *gemeinsame Faktoren (common factors)* genannt.
 
@@ -872,7 +873,7 @@ $\hfill\Box$
 Bemerkungen
 
 * Das Theorem ist die zentrale Eigenschaft des Faktorenanalysemodells
-* Für diese Kovarianzzerlegung genügen die angenommenen zweiten Momente und die Unabhängigkeit.
+* Für diese Kovarianzzerlegung genügt die Unabhängigkeit von $x$ und $\varepsilon$.
 
 # Modellformulierung
 \footnotesize
@@ -1130,6 +1131,7 @@ Bemerkungen
 # Modellformulierung
 \footnotesize
 \setstretch{1.1}
+\vspace{2mm}
 \begin{theorem}[Rotationsindeterminiertheit und Kovarianzinvarianz]\label{thm:nichtidentifizierbarkeit-und-kovarianzinvarianz}
 \justifying
 \normalfont
@@ -1160,24 +1162,26 @@ y=\tilde y
 \end{theorem}
 \underline{Beweis}
 
-Zunächst gilt
+Wir zeigen zunächst, dass das transformierte Modell die Voraussetzungen eines
+Faktorenanalysemodells in struktureller Form erfüllt. Dazu gilt
 \begin{equation}
-\mathbb{E}(\tilde x)=Q^T\mathbb{E}(x)=0_p
-\quad\text{und}\quad
-\mathbb{C}(\tilde x)=Q^TI_pQ=I_p.
+\mathbb{E}(\tilde x)=\mathbb{E}(Q^Tx)=Q^T\mathbb{E}(x)=Q^T0_p=0_p
 \end{equation}
-Außerdem sind $\tilde x=Q^Tx$ und $\varepsilon$ unabhängig. Damit erfüllt auch
-die transformierte Darstellung die Voraussetzungen eines Faktorenanalysemodells.
-
-Mit \thmref{thm:eigenschaften-orthogonaler-matrizen} gilt zum einen
+und
+\begin{equation}
+\mathbb{C}(\tilde x)=\mathbb{C}(Q^Tx)=Q^T\mathbb{C}(x)(Q^T)^T
+=Q^TI_pQ=Q^TQ=I_p.
+\end{equation}
+Außerdem sind $\tilde x=Q^Tx$ und $\varepsilon$ unabhängig.
+Mit dem \thmref{thm:eigenschaften-orthogonaler-matrizen} gilt dann zum einen
 \begin{equation}
 \tilde y=\mu+\tilde L\tilde x+\varepsilon
 =\mu+LQQ^Tx+\varepsilon
 =\mu+Lx+\varepsilon
 =y.
 \end{equation}
-Mit \thmref{thm:marginale-datenkovarianzmatrix-des-faktorenanalysemodells}
-gilt zum anderen
+Mit dem \thmref{thm:marginale-datenkovarianzmatrix-des-faktorenanalysemodells}
+gilt dann zum anderen
 \begin{equation}
 \mathbb{C}(\tilde y)
 =\tilde L\tilde L^T+\Psi
@@ -1185,7 +1189,6 @@ gilt zum anderen
 =LL^T+\Psi
 =\mathbb{C}(y).
 \end{equation}
-$\hfill\Box$
 
 
 # Modellformulierung
@@ -1473,7 +1476,7 @@ Dementsprechend definieren wir
 
 # Modellschätzung
 \footnotesize
-\setbeamerfont{block title}{size=\small}
+\setbeamerfont{block title}{size=\normalsize}
 \begin{definition}[Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$]
 \justifying
 \normalfont
@@ -1516,7 +1519,7 @@ Spalten von $\Lambda$ impliziert $p$ Faktoren.
 # Modellschätzung
 \footnotesize
 \begingroup
-\setbeamerfont{block title}{size=\small}
+\setbeamerfont{block title}{size=\normalsize}
 \begin{definition}[Itemvarianz-, Kommunalitäts-, Spezifitäts- und Gesamtvarianzschätzer]
 Für einen Datensatz $Y \in \mathbb{R}^{m \times n}$ von $n$ unabhängigen
 Beobachtungen
@@ -1657,10 +1660,9 @@ knitr::include_graphics("4-Abbildungen/gdt-4-bdi-L-hat-Psi-hat.pdf")
 ``` 
 
 
-<!--
-IHAF vorläufig auskommentiert. Zur Reaktivierung auch eval/include der
-R-Chunks wiederherstellen.
 
+
+<!--
 # Modellschätzung
 \setstretch{1.6}
 Motivation der iterierten Hauptachsenfaktorisierung
@@ -1794,10 +1796,11 @@ knitr::kable(comparison, digits=3, row.names=FALSE)
 * Bei der Hauptkomponentenschätzung werden die Diagonaleinträge zunächst vollständig mitzerlegt.
 * Bei der Hauptachsenfaktorisierung stehen geschätzte gemeinsame Varianzanteile auf der Diagonale.
 
+
+
 -->
 
-
-<!-- #
+#
 \vfill
 \setstretch{2.2}
 \large
@@ -1839,15 +1842,25 @@ Scree-Test
 \footnotesize
 \begin{definition}[Stichprobenvarianzzerlegung der Faktorenanalyse]
 \justifying
-$Y \in \mathbb{R}^{m \times n}$ sei ein Datensatz von $n \geq 2$ unabhängigen
-Beobachtungen eines Faktorenanalysemodells, $C \in \mathbb{R}^{m \times m}$ sei
-seine Stichprobenkovarianzmatrix und $\hat{L}\in \mathbb{R}^{m \times p}$ und
-$\hat{\Psi}\in \mathbb{R}^{m \times m}$ seien bei festem $1 \leq p < m$ die
-Hauptkomponentenschätzer $p$-ter Ordnung. Dann werden die Summe der
-Diagonalelemente von $C$ als \textit{Gesamtstichprobenvarianz}, die Summe der
-Diagonalelemente von $\hat{L}\hat{L}^T$ als \textit{faktorbasierte
-Stichprobenvarianz} und die Summe der Diagonalelemente von $\hat{\Psi}$ als
-\textit{fehlerbasierte Stichprobenvarianz} bezeichnet.
+Es sei $Y \in \mathbb{R}^{m \times n}$ ein Datensatz von $n \geq 2$
+unabhängigen Beobachtungen eines Faktorenanalysemodells und
+$C = (c_{jk}) \in \mathbb{R}^{m \times m}$ seine Stichprobenkovarianzmatrix.
+Für ein festes $p$ mit $1 \leq p < m$ seien
+$\hat{L} = (\hat{l}_{jk}) \in \mathbb{R}^{m \times p}$ und
+$\hat{\Psi} = \operatorname{diag}(\hat{\psi}_1,\ldots,\hat{\psi}_m)$ die
+Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$. Dann heißen
+\begin{equation}
+G := \sum_{j=1}^{m} c_{jj}
+\end{equation}
+die \textit{Gesamtstichprobenvarianz},
+\begin{equation}
+F := \sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+\end{equation}
+die \textit{faktorbasierte Stichprobenvarianz} und
+\begin{equation}
+E := \sum_{j=1}^{m}\hat{\psi}_j
+\end{equation}
+die \textit{fehlerbasierte Stichprobenvarianz}.
 \end{definition}
 
 # Modellevaluation | Erklärter Varianzanteil
@@ -1856,31 +1869,30 @@ Stichprobenvarianz} und die Summe der Diagonalelemente von $\hat{\Psi}$ als
 \begin{theorem}[Stichprobenvarianzzerlegung der Faktorenanalyse]
 \justifying
 \normalfont
-Basierend auf $n \geq 2$ unabhängigen Beobachtungen eines Faktorenanalysemodells
-seien für ein festes $p$ mit $1 \leq p < m$
-\vspace{-1mm}
-\begin{itemize}
-\item $C = (c_{jk})_{1 \le j,k \le m} \in \mathbb{R}^{m \times m}$ die Stichprobenkovarianzmatrix,
-\item $\hat{L} = (\hat{l}_{jk})_{1 \le j \le m, 1 \le k \le p} \in \mathbb{R}^{m \times p}$ der Hauptkomponentenschätzer $p$-ter Ordnung von $L$,
-\item $\hat{\Psi} = \mbox{diag}(\hat{\psi}_1,..., \hat{\psi}_m) \in \mathbb{R}^{m \times m}$ der Hauptkomponentenschätzer $p$-ter Ordnung von $\Psi$,
-\end{itemize}
-sowie
-\begin{itemize}
-\item $G := \sum_{j=1}^m c_{jj}$ die Gesamtstichprobenvarianz,
-\item $F := \sum_{j=1}^m \sum_{k=1}^p \hat{l}_{jk}^2$ die faktorbasierte Stichprobenvarianz,
-\item $E := \sum_{j=1}^m \hat{\psi}_j$ die fehlerbasierte Stichprobenvarianz.
-\end{itemize}
-Dann gilt
+Es seien $G$, $F$ und $E$ die Gesamtstichprobenvarianz, die faktorbasierte
+Stichprobenvarianz bzw. die fehlerbasierte Stichprobenvarianz gemäß der
+vorangehenden Definition. Dann gilt
 \begin{equation}
 G = F + E.
 \end{equation}
-Außerdem gilt mit den $p$ größten, absteigend geordneten Eigenwerten
-$\lambda_1,...,\lambda_p$ von $C$, dass
+Seien weiterhin $\lambda_1,\ldots,\lambda_p$ die $p$ größten, absteigend
+geordneten Eigenwerte von $C$, dann gilt
 \begin{equation}
-F = \sum_{k=1}^p \lambda_k \mbox{, wobei } \lambda_k = \sum_{j=1}^m \hat{l}_{jk}^2
+F = \sum_{k=1}^{p}\lambda_k.
 \end{equation}
-für $k = 1,...,p$ der absolute Varianzbeitrag des $k$-ten Faktors zu $F$ ist.
+Dabei ist
+\begin{equation}
+\lambda_k = \sum_{j=1}^{m}\hat{l}_{jk}^{\,2}
+\qquad\text{für }k=1,\ldots,p
+\end{equation}
+der absolute Varianzbeitrag des $k$-ten Faktors zu $F$.
 \end{theorem}
+
+\footnotesize
+Bemerkung
+
+* Analogie zur Varianzanalyse: $G = F + E$ entspricht
+  $\mathrm{SQT} = \mathrm{SQB} + \mathrm{SQW}$.
 
 # Modellevaluation | Erklärter Varianzanteil
 \scriptsize
@@ -1996,153 +2008,296 @@ dass
 
 
 # Modellevaluation | Erklärter Varianzanteil
-Anwendungsbeispiel
-\vspace{2mm}
-\tiny
-
-```{r, echo = T}
-# Daten und Faktorenanzahl
-YT        = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))              # Transponierte Datenmatrix (n x m)
-m         = ncol(YT)                                                    # Datendimension
-n         = nrow(YT)                                                    # Beobachtungsanzahl
-p         = 2                                                           # Faktorenanzahl
-
-# Modellschätzung
-C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
-EA        = eigen(C)                                                    # Eigenanalyse von C
-lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
-Q_p       = EA$vectors[,1:p]                                            # p zugehörige Eigenvektoren von C
-L_hat     = Q_p %*% diag(sqrt(lambda_p))                                # Faktorladungsmatrixschätzer
-Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
-
-# Varianzkomponenten
-GG        = sum(diag(C))                                                # Gesamtstichprobenvarianz
-FF        = sum(diag(L_hat %*% t(L_hat)))                               # Faktorbasierte Stichprobenvarianz
-EE        = sum(diag(Psi_hat))                                          # Fehlerbasierte Stichprobenvarianz
-FF_lambda = sum(lambda_p)                                               # Summe der p größten Eigenwerte
-```
-
-```{r, echo = F}
-cat("G   ="  , round(GG,2),
-    "\nF   =", round(FF,2),
-    "\nE   =", round(EE,2),
-    "\nF+E =", round(FF + EE,2),
-    "\n")
-```
-```{r, echo = F}
-cat("Faktorbasierte Stichprobenvarianz F        ="  , round(FF,2),
-    "\nSumme der Eigenwerte lambda_1,...,lambda_p =", round(FF_lambda,2))
-```
-
-# Modellevaluation | Erklärter Varianzanteil
-Anwendungsbeispiel
 \footnotesize
-\tiny
-\vspace{2mm}
-
-```{r, echo = T, eval = T}
-# Daten und Faktorenanzahl
-YT        = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))              # Transponierte Datenmatrix (n x m)
-m         = ncol(YT)                                                    # Datendimension
-n         = nrow(YT)                                                    # Beobachtungsanzahl
-p         = 5                                                           # Faktorenanzahl
-
-# Modellschätzung
-C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
-EA        = eigen(C)                                                    # Eigenanalyse von C
-lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
-Q_p       = EA$vectors[,1:p]                                            # p zugehörige Eigenvektoren von C
-L_hat     = Q_p %*% diag(sqrt(lambda_p))                                # Faktorladungsmatrixschätzer
-Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
-
-# Varianzkomponenten
-G         = sum(diag(C))                                                # Gesamtstichprobenvarianz
-```
-
-```{r, eval = FALSE, echo = FALSE, include = FALSE}
-library(latex2exp)
-cairo_pdf("4-Abbildungen/gdt-4-scree.pdf", width = 10, height = 4)
-par(family = "sans", mfcol = c(1,3), pty = "s", bty = "l",
-    lwd = 1, las = 1, mgp = c(3,1,0), xaxs = "i", yaxs = "i",
-    font.main = 1, cex = 1, cex.main = 1.2, mar = c(5,4,3,2))
-plot(1:p, lambda_p, type = "b", ylim = c(0,17), xlim = c(.5,5.5),
-     ylab = "", xlab = "k", main = TeX("$\\lambda_k$"))
-plot(1:p, lambda_p/G, type = "b", ylim = c(0,.6), xlim = c(.5,5.5),
-     ylab = "", xlab = "k", main = TeX("$\\lambda_k/G$"))
-plot(1:p, cumsum(lambda_p)/G, type = "b", ylim = c(0,1),
-     xlim = c(.5,5.5), ylab = "", xlab = "p",
-     main = TeX("$\\sum_{k=1}^p \\lambda_k/G$"))
-invisible(dev.off())
-```
-
-# Modellevaluation | Erklärter Varianzanteil
-\small
-Anwendungsbeispiel
-\footnotesize
-\setstretch{1.0}
-
-* Man visualisiert $\lambda_1,...\lambda_p$ als eigentlichen *Scree-Plot*.
-* Für $G>0$ betrachtet man $\lambda_1/G,...,\lambda_p/G$ als relative Maße mit
-Bezug zur Gesamtstichprobenvarianz.
-* Man betrachtet $\sum_{k=1}^p\lambda_k/G$ als Maß der kumulativ erklärten
-Gesamtstichprobenvarianz bei $p$ Faktoren.
-
-```{r, echo = FALSE, out.width = "80%", fig.align = "center"}
-knitr::include_graphics("4-Abbildungen/gdt-4-scree.pdf")
-```
-
-Im Sinne des Scree-Tests liest man hier ab:
-
-* Mit $p = 1$ können 60 % der Gesamtstichprobenvarianz erklärt werden.
-* Mit $p = 2$ können 86 % der Gesamtstichprobenvarianz erklärt werden.
-* Mit $p = 3$ können 87 % der Gesamtstichprobenvarianz erklärt werden.
-
-Im Sinne des Scree-Tests schließt man hier:
-
-* Durch Hinzunahme des dritten Faktors steigt der erklärte Anteil der
-Gesamtstichprobenvarianz nur um rund einen Prozentpunkt.
-* Im Sinne der Modellparsimonität scheint die Wahl von $p = 2$ Faktoren
-sinnvoll.
-
-# Modellevaluation | Kaiser-Guttmann-Kriterium
-
-Kriterium und Begründung
-
-Anwendung im vorliegenden Fall
-
-
-# Modellevaluation | Scree-Test
-
-Kriterium und Begründung
-
-Disentanglement aus Modellevaluation | Erklärter Varianzanteil 
-
-Anwendung im vorliegenden Fall
-
-# Modellevaluation | Scree-Test
+\begin{definition}[Erklärte Varianzanteile der Faktorenanalyse]
+\justifying
+Es seien $G$ und $F$ die Gesamtstichprobenvarianz bzw. die faktorbasierte
+Stichprobenvarianz gemäß der Definition der Stichprobenvarianzzerlegung und
+es gelte $G>0$. Seien weiterhin $\lambda_1,\ldots,\lambda_p$ die $p$ größten,
+absteigend geordneten Eigenwerte von $C$. Dann heißen
+\begin{equation}
+V_p := \frac{F}{G} = \sum_{k=1}^{p}\frac{\lambda_k}{G}
+\end{equation}
+der \textit{erklärte Varianzanteil der $p$ Faktoren} und
+\begin{equation}
+v_k := \frac{\lambda_k}{G}
+\qquad\text{für }k=1,\ldots,p
+\end{equation}
+der \textit{Varianzanteil des $k$-ten Faktors an der
+Gesamtstichprobenvarianz}.
+\end{definition}
 
 \footnotesize
 Bemerkungen
 
-* Der Scree-Test basiert auf der Varianzzerlegung
-\begin{equation}
-\mbox{Gesamtstichprobenvarianz = faktorbasierte Stichprobenvarianz + Fehlerbasierte Stichprobenvarianz}
-\end{equation}
-* Der Scree-"Test" ist ein von @cattell1966 vorgeschlagenes grafisches
-Verfahren.
-* Im Kern geht es dem Scree-Test um Modellakkuratheits- und
-Modellkomplexitätsabwägung.
-* Ziel ist es, möglichst viel Gesamtstichprobenvarianz mit möglichst wenigen
-Faktoren zu erklären.
-* Für die weitere Ausarbeitung zu nicht-grafischen Verfahren vgl. @raiche2013.
-* *Scree* heißt auf Deutsch Schutthalde, die Wahl des Begriffes wird im
-Folgenden klar.
-* Unklarheit bei Cattell, warum das sinnvoll sein sollte
-* Auch die Theorie stochastischer Matrizen begründet Scree-TEst nicht wikrlich.
-* Unklar ist außerdem - Faktor am Knick mit rein (Cattell, ...) oder nicht (Goretzko,...)
+* Man kann das kleinste $p$ wählen, für das $V_p$ einen vorgegebenen
+  Mindestwert erreicht.
+* Beim Hinzufügen des $k$-ten Faktors steigt der erklärte Varianzanteil um
+  $v_k$.
 
+# Modellevaluation | Erklärter Varianzanteil
+\vspace{2mm}
+Anwendungsbeispiel
+\vspace{2mm}
+\tiny
+\setstretch{1.2}
 
-# Modellevaluation | Scree-Test 
+```{r, echo = T}
+# Daten und Faktorenanzahl
+YT             = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))  # Transponierte Datenmatrix (n x m)
+m              = ncol(YT)                                        # Datendimension
+n              = nrow(YT)                                        # Beobachtungsanzahl
+p              = m                                               # Alle 21 Faktoren
+
+# Modellschätzung
+C              = cov(YT)                                         # Stichprobenkovarianzmatrix
+EA             = eigen(C)                                        # Eigenanalyse von C
+lambda_p       = EA$values[1:p]                                  # p größte Eigenwerte von C
+Q_p            = EA$vectors[,1:p, drop = FALSE]                  # p zugehörige Eigenvektoren
+L_hat          = Q_p %*% diag(sqrt(lambda_p), nrow = p)          # Faktorladungsmatrixschätzer
+Psi_hat        = diag(diag(C) - rowSums(L_hat^2))                # Spezifitätenmatrixschätzer
+
+# Varianzkomponenten
+GG             = sum(diag(C))                                    # Gesamtstichprobenvarianz G
+FF             = sum(L_hat^2)                                    # Faktorbasierte Stichprobenvarianz F
+EE             = sum(diag(Psi_hat))                              # Fehlerbasierte Stichprobenvarianz E
+FF_lambda      = sum(lambda_p)                                   # F als Summe der p größten Eigenwerte
+
+# Varianzanteile
+V_p            = FF / GG                                         # Erklärter Varianzanteil für p Faktoren
+v              = lambda_p / GG                                   # Einzelne Varianzanteile v_1,...,v_p
+V              = cumsum(v)                                       # Kumulierte Varianzanteile V_1,...,V_p
+```
+
+```{r, echo = FALSE}
+idx = c(1, 2, 5, 6, 12, 21)
+fmt = function(x) paste(sprintf("%6.3f", x[idx]), collapse = " ")
+cat(sprintf("G = %.2f, F = %.2f, E = %.2f, V_%d = %.3f", GG, FF, max(0, EE), p, V_p),
+    sprintf("  (Auswahl: k = %s)", paste(idx, collapse = ", ")),
+    sprintf("\n%-13s= %s", "lambda_k", fmt(lambda_p)),
+    sprintf("\n%-13s= %s", "v_k", fmt(v)),
+    sprintf("\n%-13s= %s", "V_k", fmt(V)),
+    sep = "")
+```
+
+# Modellevaluation | Erklärter Varianzanteil
+\vspace{2mm}
+Anwendungsbeispiel 
+\footnotesize
+\vspace{-2mm}
+
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+cairo_pdf("4-Abbildungen/gdt-4-scree.pdf", width = 10, height = 3.6)
+par(family = "sans", mfcol = c(1,3), pty = "s", bty = "l",
+    lwd = .8, las = 1, mgp = c(2.4,.7,0), xaxs = "i", yaxs = "i",
+    font.main = 1, cex = 1, cex.main = 1.2, mar = c(4,3.8,2.4,.8),
+    tcl = -.25)
+x_ticks = c(1,5,10,15,21)
+plot(1:p, lambda_p, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.5,17), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "k", main = TeX("$\\lambda_k$"))
+axis(1, at = x_ticks)
+plot(1:p, v, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.02,.65), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "k", main = TeX("$v_k = \\lambda_k/G$"))
+axis(1, at = x_ticks)
+plot(1:p, V, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.03,1.03), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "p", main = TeX("$V_p$"))
+axis(1, at = x_ticks)
+invisible(dev.off())
+```
+
+* Links: absolute Varianzbeiträge $\lambda_k$ aller 21 Faktoren.
+* Mitte: Varianzanteile $v_k=\lambda_k/G$ der einzelnen Faktoren.
+* Rechts: erklärte Varianzanteile $V_p$ für $p=1,\ldots,21$.
+
+\vspace{-3mm}
+```{r, echo = FALSE, out.width = "90%", fig.align = "center"}
+knitr::include_graphics("4-Abbildungen/gdt-4-scree.pdf")
+```
+\vspace{-3mm}
+
+Auswertung anhand eines vorgegebenen Mindestanteils
+
+* Ein beispielhafter Mindestanteil von $80\%$ führt zu $p=2$ mit
+  $V_2\approx86{,}2\%$.
+* Bei einem Mindestanteil von $90\%$ wählt man $p=6$ mit
+  $V_6\approx90{,}3\%$.
+* Alle 21 Faktoren erklären $100\%$ der Varianz, bieten aber keine
+  Dimensionsreduktion.
+
+Zur Wahl der Faktorenanzahl basierend auf der erklärten Varianz, siehe
+@jolliffe2002 [Abschnitt 6.1.1, S. 112–114].
+
+Die frequentistische Verteilungstheorie der Varianzanteile wird hier nicht
+betrachtet.
+
+# Modellevaluation | Kaiser-Guttmann-Kriterium
+Kaiser-Guttmann-Kriterium
+\vspace{-1mm}
+
+\setstretch{1.8}
+\footnotesize
+Das heuristische Kaiser-Guttmann-Kriterium besagt:
+
+\center
+"Wähle auf Grundlage $Z$-transformierter Daten alle Faktoren mit Eigenwert
+$>1$".
+
+\flushleft
+Dieses Vorgehen kann wie folgt begründet werden
+
+* $Z$-Transformation der Daten resultiert in
+  $\hat{\mathbb{V}}(y_i) = 1 = c_{ii}$ für $i = 1,\ldots,m$.
+* Für die Gesamtstichprobenvarianz gilt dann
+  $G = \sum_{i=1}^m c_{ii} = \sum_{i=1}^m 1 = m$.
+* Die durchschnittliche Varianz pro Item ist
+  $\frac{1}{m}\sum_{i=1}^m c_{ii} = \frac{G}{m} = 1$.
+* Eigenvektoren mit $\lambda_i > 1$ erklären mehr als die durchschnittliche
+  Varianz pro Item.
+
+@kaiser1960 hat mit obigem Kriterium die Arbeit von @guttman1954
+zusammengefasst.
+
+Die Invalidität des Kriteriums wird z.B. in @zwick1986 und @cliff1988
+diskutiert.
+\vspace{-1mm}
+
+* Stichprobenzufälle können $\lambda_i > 1$ erzeugen und zur Wahl zu vieler
+  Faktoren führen.
+
+@braeken2017 haben die Theorie zu einem empirischen Kaiser-Kriterium
+erweitert.
+\vspace{-1mm}
+
+* Das Kriterium nutzt die asymptotische Marčenko-Pastur-Verteilung, liefert
+  aber keine p-Werte.
+
+# Modellevaluation | Kaiser-Guttmann-Kriterium
+
+\vspace{2mm}
+Anwendungsbeispiel
+\footnotesize
+\vspace{2mm}
+\tiny
+```{r, echo = TRUE, eval = TRUE}
+# Daten und Standardisierung
+YT        = read.csv("4-Daten/4-fa-keller.csv")        # Y^T in R^(n x m)
+Y         = as.matrix(t(scale(YT)))                    # Z-transformierte Datenmatrix Y
+m         = nrow(Y)                                    # Datendimension
+n         = ncol(Y)                                    # Datenpunktanzahl
+p         = 5                                          # Faktorenanzahl
+
+# Stichprobenkovarianzmatrix und Eigenanalyse
+I_n       = diag(n)                                    # Einheitsmatrix I_n
+J_n       = matrix(rep(1,n^2), nrow = n)               # Einsmatrix
+C         = (1/(n-1))*(Y %*% (I_n-(1/n)*J_n) %*% t(Y)) # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                   # Eigenanalyse von C
+Lambda    = EA$values                                  # Eigenwerte von C
+```
+
+# Modellevaluation | Kaiser-Guttmann-Kriterium
+\vspace{2mm}
+Anwendungsbeispiel
+\footnotesize
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+cairo_pdf(
+file        = "4-Abbildungen/gdt-4-kaiser-guttman.pdf",
+width       = 4.5,
+height      = 4.5)
+par(
+family      = "sans",
+mfcol       = c(1,1),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1.5,
+mar         = c(5,4,4,3))
+plot(
+1:m,
+Lambda,
+type        = "b",
+ylim        = c(-.5,13),
+xlim        = c(.5,21.5),
+ylab        = "",
+xlab        = "j",
+main        = TeX("$\\lambda_j$"))
+abline(
+1,
+0,
+lty  = 2)
+dev.off()
+```
+
+\vspace{-2mm}
+* Man visualisiert $\lambda_1,\ldots,\lambda_m$.
+
+```{r, echo = FALSE, out.width = "40%", fig.align = "center"}
+knitr::include_graphics("4-Abbildungen/gdt-4-kaiser-guttman.pdf")
+```
+Im Sinne des Kaiser-Guttmann-Kriteriums liest man hier ab:
+\vspace{-2mm}
+
+* Es gilt $\lambda_1 > 1$, $\lambda_2 > 1$ und $\lambda_j < 1$ für
+  $j = 3,\ldots,m$.
+
+Im Sinne des Kaiser-Guttmann-Kriteriums schließt man hier also:
+\vspace{-2mm}
+
+* Man wählt $p = 2$ Faktoren.
+* Dies entspricht der Scree-Variante, die den Knickfaktor ausschließt.
+
+# Modellevaluation | Scree-Test
+Scree-Test
+
+\footnotesize
+Das heuristische Kriterium nach @cattell1966 lässt sich so formulieren:
+
+\begin{center}
+"Suche den Übergang vom steilen Abfall zum annähernd linearen hinteren Verlauf der Eigenwerte."
+\end{center}
+
+Vorgehen und Interpretation
+\vspace{-1mm}
+
+* Man trägt die absteigend geordneten Eigenwerte $\lambda_1,\ldots,\lambda_m$
+  gegen ihren Index auf.
+* Der annähernd lineare hintere Verlauf wird als „Scree“ oder „Schutthalde“
+  interpretiert.
+* Dieser hintere Verlauf muss nicht horizontal sein.
+
+Abgrenzung zum erklärten Varianzanteil
+\vspace{-1mm}
+
+* Der Scree-Test beurteilt die Kurvenform und verlangt keinen vorgegebenen
+  Mindestvarianzanteil.
+* Das Varianzanteilskriterium wählt das kleinste $p$ mit $V_p\geq\tau$ für
+  eine vorgegebene Schwelle $\tau$.
+
+Bemerkungen
+\vspace{-1mm}
+
+* Die Knicksuche ist subjektiv, die Einbeziehung des Knickfaktors wird
+  unterschiedlich gehandhabt.
+* Auch die stochastische Matrizentheorie begründet Cattells visuelle
+  Knickregel nicht allgemein.
+* Reines Rauschen kann gekrümmte Verläufe erzeugen, schwache Faktoren können
+  ohne sichtbaren Knick bleiben.
+* Der Scree-Test ist kein frequentistischer Signifikanztest mit p-Wert.
+
+Zur Knickkonvention siehe @jolliffe2002 [S. 117], zur Theorie @jiang2004
+und @baik2006.
+
+# Modellevaluation | Scree-Test
 \center
 Scree (Skriða, Talus, Schutthalde)
 \vspace{2mm}
@@ -2151,9 +2306,63 @@ Scree (Skriða, Talus, Schutthalde)
 knitr::include_graphics("4-Abbildungen/scree-aquarell-v1.png")
 ```
 
+# Modellevaluation | Scree-Test
+\vspace{2mm}
+Anwendungsbeispiel
+\footnotesize
+
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+
+# Standardisierung wie im Kaiser-Guttmann-Anwendungsbeispiel
+YT        = read.csv("4-Daten/4-fa-keller.csv")
+C         = cov(scale(YT))
+Lambda    = eigen(C, symmetric = TRUE)$values
+m         = ncol(YT)
+
+# Scree-Plot mit markiertem Knickpunkt
+cairo_pdf("4-Abbildungen/gdt-4-scree-test.pdf", width = 4.5, height = 4.5)
+par(family = "sans", pty = "s", bty = "l", lwd = 1,
+    las = 1, mgp = c(2.6,.7,0), xaxs = "i", yaxs = "i",
+    font.main = 1, cex = 1, cex.main = 1.3, mar = c(4,4,3,1),
+    tcl = -.25)
+plot(seq_len(m), Lambda, type = "o", pch = 21, bg = "white", cex = .8,
+     ylim = c(-.5,13), xlim = c(.3,m+.7), xaxt = "n",
+     ylab = "", xlab = "j", main = TeX("$\\lambda_j$"))
+axis(1, at = c(1,3,5,10,15,21))
+points(3, Lambda[3], pch = 21, bg = "#333399", col = "#333399", cex = 1)
+text(6, 2.2, "Knick bei j = 3", adj = 0, col = "black", cex = .85)
+arrows(5.8, 1.9, 3.2, .5, length = .07, col = "black", lwd = .8)
+invisible(dev.off())
+```
+
+* Man visualisiert die 21 Eigenwerte der Stichprobenkorrelationsmatrix wie
+  im vorherigen Beispiel.
+
+\vspace{-3mm}
+```{r, echo = FALSE, out.width = "37%", fig.align = "center"}
+knitr::include_graphics("4-Abbildungen/gdt-4-scree-test.pdf")
+```
+\vspace{-3mm}
+
+Im Sinne des Scree-Tests liest man hier ab:
+\vspace{-2mm}
+
+* Bis zum dritten Eigenwert fällt die Kurve steil ab, danach verläuft sie
+  annähernd linear.
+* Der dritte Punkt markiert den Übergang zur „Schutthalde“.
+
+Offene Frage: Schnitt vor oder nach dem dritten Faktor?
+\vspace{-2mm}
+
+* Knickfaktor ausschließen: $p=2$, entsprechend
+  @goretzko2025retention [Autorenmanuskript, S. 7].
+* Knickfaktor beibehalten: $p=3$, entsprechend Cattells Vorgehen nach
+  @jolliffe2002 [S. 117].
 
 
 
+<!--
 #
 \vfill
 \setstretch{2.2}
@@ -2252,7 +2461,7 @@ y = \tilde{y} \mbox{ und } \mathbb{C}(\tilde{y}) = \mathbb{C}(y).
 \vspace{2mm}
 Einfachstruktur nach @thurstone1947 (S. 335)
 \vspace{2mm}
-```{r, echo = FALSE, out.width = "65%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "65%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-thurstone-simple-structure.png")
 ```
 
@@ -2318,7 +2527,7 @@ Einfachstruktur.
 \vspace{2mm}
 Intuition zu "orthogonalen und obliquen Rotationen"
 
-```{r, eval = FALSE}
+```{r, eval = FALSE, include = FALSE}
 set.seed(3)
 library(latex2exp)
 pdf(
@@ -2454,7 +2663,7 @@ dev.off()
 \end{pmatrix*}
 \end{equation*}
 \vspace{-1mm}
-```{r, echo = FALSE, out.width = "100%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "100%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-orthogonale-und-oblique-rotationen.pdf")
 ```
 
@@ -2629,7 +2838,7 @@ x
 \vspace{2mm}
 Visualisierung von Beispiel (1) und Beispiel (2)
 
-```{r, echo = FALSE, out.width = "95%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "95%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-orthonormalbasenprojektion.pdf")
 ```
 
@@ -2838,9 +3047,9 @@ Gleichung \eqref{eq:sql_j} ergibt sich dabei schließlich durch
 
 # Modellinterpretation
 \small
-Beispiel zur Varimaxzielfunktion -->
+Beispiel zur Varimaxzielfunktion
 
-<!-- Für $m=3$, $k=2$ betrachten wir die bereits zeilenweise normierte Ladungsmatrix
+Für $m=3$, $k=2$ betrachten wir die bereits zeilenweise normierte Ladungsmatrix
 und eine Rotation um den Winkel $\theta$:
 \begin{equation}
 \hat L=\begin{pmatrix}1&0\\1&0\\0&1\end{pmatrix},\qquad
@@ -2866,9 +3075,9 @@ Einsetzen in die Varimaxzielfunktion ergibt
   Zielfunktion ist null.
 * Das Beispiel veranschaulicht die Präferenz für Einfachstruktur. Varimax
   garantiert keine Nullladungen für beliebige Daten.
-* Die **R**-Funktion `varimax()` optimiert das Kriterium numerisch. -->
+* Die **R**-Funktion `varimax()` optimiert das Kriterium numerisch.
 
-<!--
+
 # Modellinterpretation
 \footnotesize
 Varimax als Optimierungsproblem mit Nebenbedingungen
@@ -3000,9 +3209,9 @@ Ladungsmatrix. Konvergenz des Algorithmus allein beweist kein globales Maximum.
 \scriptsize
 Zur Normalisierung und ihrer Diskussion siehe @kaiser1958, @kaiser1970, @kaiser1974 und @rohe2023.
 
--->
 
-<!-- # Modellinterpretation
+
+# Modellinterpretation
 \vspace{2mm}
 Anwendungsbeispiel
 \vspace{1mm}
@@ -3014,7 +3223,7 @@ Anwendungsbeispiel
 $\Rightarrow$ Hauptkomponentenschätzung
 \fontsize{4.5}{5.4}\selectfont
 \vspace{1mm}
-```{r, echo = TRUE, eval = TRUE}
+```{r, echo = TRUE, eval = FALSE, include = FALSE}
 YT                = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))    # Transponierte Datenmatrix (n x m)
 m                 = ncol(YT)                                          # Datendimension
 n                 = nrow(YT)                                          # Beobachtungsanzahl
@@ -3029,7 +3238,7 @@ L_hat             = L_hat %*% D                                       # Vorzeich
 ```
 
 
-```{r, eval = F, echo = F}
+```{r, eval = FALSE, echo = F, include = FALSE}
 library(latex2exp)
 cluster     = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 cols        = c("Red", "Blue", "Black")
@@ -3086,7 +3295,7 @@ Anwendungsbeispiel
 
 $\Rightarrow$ Visualisierung der geschätzten Faktorladungen zu jedem Item
 
-```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat.pdf")
 ```
 
@@ -3102,19 +3311,19 @@ $\Rightarrow$ Visualisierung der geschätzten Faktorladungen zu jedem Item
 \vspace{2mm}
 
 \textcolor{red}{Zeilen von $\hat{L}$ mit $\bullet$ ("Affektiver Faktor")}
-```{r}
+```{r, eval = FALSE, include = FALSE}
 items             = colnames(YT)
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[1]]]
 ```
 \footnotesize
 \textcolor{blue}{Zeilen von $\hat{L}$ mit $\bullet$ ("Kognitiver Faktor")}
-```{r}
+```{r, eval = FALSE, include = FALSE}
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[2]]]
 ```
 \textcolor{black}{Zeilen von $\hat{L}$ mit $\bullet$}
-```{r}
+```{r, eval = FALSE, include = FALSE}
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[3]]]
 ```
@@ -3134,7 +3343,7 @@ der Ladungszeilen auf Einheitslänge.
 
 \fontsize{4.5}{5.4}\selectfont
 \vspace{2mm}
-```{r, echo = T,  eval = TRUE}
+```{r, echo = T,  eval = FALSE, include = FALSE}
 N                 = solve(diag(sqrt(diag(L_hat %*% t(L_hat)))))      # Zeilennormalisierende Matrix
 L_hat_N           = N %*% L_hat                                      # Zeilennormalisierter Faktorladungsmatrixschätzer
 m                 = nrow(L_hat_N)                                    # Zeilenanzahl
@@ -3166,7 +3375,7 @@ Anwendungsbeispiel
 $\Rightarrow$  Faktorladungen bezüglich der kanonischen Basis und Varimaxbasis (\textcolor{gray}{$\rightarrow$})
 \footnotesize
 
-```{r, eval = F, echo = F}
+```{r, eval = FALSE, echo = F, include = FALSE}
 library(latex2exp)
 pdf(
 file        = "4-Abbildungen/gdt-4-L-hat-varimax-basis.pdf",
@@ -3229,7 +3438,7 @@ length      = .1,
 col         = "gray")
 dev.off()
 ```
-```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat-varimax-basis.pdf")
 ```
 
@@ -3242,7 +3451,7 @@ Anwendungsbeispiel
 
 $\Rightarrow$ Faktorladungen bezüglich der Varimax-Basisvektoren (\textcolor{gray}{$\rightarrow$})
 
-```{r, eval = F, echo = F}
+```{r, eval = FALSE, echo = F, include = FALSE}
 library(latex2exp)
 pdf(
 file        = "4-Abbildungen/gdt-4-L-hat-varimax-system.pdf",
@@ -3306,7 +3515,7 @@ length      = .1,
 col         = "gray")
 dev.off()
 ```
-```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat-varimax-system.pdf")
 ```
 
@@ -3323,7 +3532,7 @@ $\Rightarrow$ Durchführung mithilfe des `psych`-Pakets (@revelle2024)
 \vspace{1mm}
 \setstretch{1.6}
 
-```{r, echo = TRUE, eval = TRUE}
+```{r, echo = TRUE, eval = FALSE, include = FALSE}
 library(psych)
 YT                = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))    # Transponierte Datenmatrix (n x m)
 C                 = cov(YT)                                           # Stichprobenkovarianzmatrix
@@ -3347,11 +3556,11 @@ $\Rightarrow$ Durchführung mit Standardcode
 \vspace{1mm}
 \tiny
 
-```{r, echo = F}
+```{r, echo = F, eval = FALSE, include = FALSE}
 rownames(L_hat_M) = items
 ```
 
-```{r, echo = TRUE}
+```{r, echo = TRUE, eval = FALSE, include = FALSE}
 round(L_hat_M,2)
 ```
 
@@ -3367,10 +3576,11 @@ $\Rightarrow$ Durchführung mit `psych`
 \vspace{1mm}
 \tiny
 
-```{r, echo = TRUE}
+```{r, echo = TRUE, eval = FALSE, include = FALSE}
 round(L_hat_psych[,1:2],2)
 ```
 
+-->
 
 #
 \vfill
@@ -3393,44 +3603,92 @@ Modellinterpretation
 \footnotesize
 
 1. Erläutern Sie die Begriffe der latenten und observierbaren Variablen.
-1. Erläutern Sie die Begriffe der explorativen und der konfirmatorischen Faktorenanalyse.
-1. Geben Sie die Definitionen der Kovarianzmatrix und der Korrelationsmatrix eines Zufallsvektors wieder.
-1. Geben Sie die Definition von Stichprobenkovarianzmatrix und Stichprobenkorrelationsmatrix wieder.
-1. Geben Sie die Definition der Faktorenanalysemodelle in struktureller Form wieder.
+
+1. Erläutern Sie die Begriffe der explorativen und der konfirmatorischen
+   Faktorenanalyse.
+
+1. Geben Sie die Definitionen der Kovarianzmatrix und der Korrelationsmatrix
+   eines Zufallsvektors wieder.
+
+1. Geben Sie die Definition von Stichprobenkovarianzmatrix und
+   Stichprobenkorrelationsmatrix wieder.
+
+1. Geben Sie die Definition der Faktorenanalysemodelle in struktureller Form
+   wieder.
+
 1. Geben Sie das Theorem zum Populationsmodell der Faktorenanalyse wieder.
+
 1. Erläutern Sie die datengenerative Sicht eines Faktorenanalysemodells.
+
 1. Geben Sie die Definition des Stichprobenmodells der Faktorenanalyse wieder.
-1. Geben Sie Spearman's g-Faktor Modell in struktureller Form wieder und erläutern Sie es.
-1. Geben Sie Thurstones's Multifaktorenmodell in struktureller Form wieder und erläutern Sie es.
-1. Geben Sie das Modell paralleler Testmessungen in struktureller Faktorenanalysemodellform wieder.
-1. Geben Sie das Theorem zur marginalen Datenkovarianzmatrix des Faktorenanalysemodells wieder.
-1. Geben Sie das Theorem zur Varianzzerlegung der faktoranalytischen Datenkomponenten wieder.
-1. Geben Sie die Definitionen von Kommunalität, Spezifität und Gesamtvarianz wieder.
+
+1. Geben Sie Spearman's g-Faktor Modell in struktureller Form wieder und
+   erläutern Sie es.
+
+1. Geben Sie Thurstones's Multifaktorenmodell in struktureller Form wieder und
+   erläutern Sie es.
+
+1. Geben Sie das Modell paralleler Testmessungen in struktureller
+   Faktorenanalysemodellform wieder.
+
+1. Geben Sie das Theorem zur marginalen Datenkovarianzmatrix des
+   Faktorenanalysemodells wieder.
+
+1. Geben Sie das Theorem zur Varianzzerlegung der faktoranalytischen
+   Datenkomponenten wieder.
+
+1. Geben Sie die Definitionen von Kommunalität, Spezifität und Gesamtvarianz
+   wieder.
+
 1. Geben Sie die Definition einer orthogonalen Matrix wieder.
-1. Geben Sie die Definition der Orthogonalen Transformation eines Faktorenanalysemodells wieder.
-1. Geben Sie das Theorem zur Kovarianzinvarianz unter orthogonaler Transformation des Faktorenanalysemodells wieder.
-1. Geben Sie das Theorem zur Orthonormalzerlegung einer symmetrischen Matrix wieder.
-1. Erläutern Sie die Begriffe Eigenvektor und Eigenwert bei Orthonormalzerlegung einer symmetrischen Matrix.
-1. Erläutern Sie die Motivation der Hauptkomponentenschätzung der Parameter eines Faktorenanalysemodells.
-1. Geben Sie die Definition der Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$ wieder.
-1. Geben Sie die Definition der Itemvarianz-, Kommunalitäts-, Spezifitäts- und Gesamtvarianzschätzer wieder.
-1. Geben Sie die Definition der Stichprobenvarianzzerlegung der Faktorenanalyse wieder.
-1. Geben Sie das Theorem zur Stichprobenvarianzzerlegung der Faktorenanalyse wieder.
-1. Erläutern Sie die Motivation und das Vorgehen des Scree-Tests zur Bestimmung der Faktoranzahl.
-1. Erläutern Sie die Motivation für Faktorenrotationen im Kontext exploratorischer Faktorenanalysen.
+
+1. Geben Sie die Definition der Orthogonalen Transformation eines
+   Faktorenanalysemodells wieder.
+
+1. Geben Sie das Theorem zur Kovarianzinvarianz unter orthogonaler
+   Transformation wieder.
+
+1. Geben Sie das Theorem zur Orthonormalzerlegung einer symmetrischen Matrix
+   wieder.
+
+1. Erläutern Sie die Begriffe Eigenvektor und Eigenwert bei Orthonormalzerlegung
+   einer symmetrischen Matrix.
+
+1. Erläutern Sie die Motivation der Hauptkomponentenschätzung der Parameter
+   eines Faktorenanalysemodells.
+
+1. Geben Sie die Definition der Hauptkomponentenschätzer $p$-ter Ordnung von $L$
+   und $\Psi$ wieder.
+
+1. Geben Sie die Definition der Itemvarianz-, Kommunalitäts-, Spezifitäts- und
+   Gesamtvarianzschätzer wieder.
+
+1. Geben Sie die Definition der Stichprobenvarianzzerlegung der Faktorenanalyse
+   wieder.
+
+1. Geben Sie das Theorem zur Stichprobenvarianzzerlegung der Faktorenanalyse
+   wieder.
+
+1. Erläutern Sie die Motivation und das Vorgehen des Scree-Tests zur Bestimmung
+   der Faktoranzahl.
+
+<!--
+1. Erläutern Sie die Motivation für Faktorenrotationen im Kontext
+   exploratorischer Faktorenanalysen.
 1. Erläutern Sie den Begriff der Einfachstruktur einer Faktorladungsmatrix.
 1. Geben Sie das Theorem zum Begriff der Orthonormalbasis wieder.
 1. Geben Sie die Definition des Begriffs des Orthomaxverfahrens wieder.
-1. Erläutern Sie die Motivation und die technische Umsetzung von Orthomaxverfahren.
+1. Erläutern Sie die Motivation und die technische Umsetzung von
+   Orthomaxverfahren.
 1. Geben Sie die Definition der Orthomaxzielfunktion wieder.
 1. Geben Sie das Theorem zur Varimaxzielfunktion wieder.
-
-
-1. Erläutern Sie die Idee der iterierten Hauptachsenfaktorisierung und geben Sie ihren Algorithmus an.
-1. Vergleichen Sie die Diagonalbehandlung bei Hauptkomponentenschätzung und Hauptachsenfaktorisierung.
-1. Leiten Sie den SVD-Schritt des Varimax-Algorithmus als Lösung eines orthogonalen Teilproblems her. -->
-
-
+1. Erläutern Sie die Idee der iterierten Hauptachsenfaktorisierung und geben Sie
+   ihren Algorithmus an.
+1. Vergleichen Sie die Diagonalbehandlung bei Hauptkomponentenschätzung und
+   Hauptachsenfaktorisierung.
+1. Leiten Sie den SVD-Schritt des Varimax-Algorithmus als Lösung eines
+   orthogonalen Teilproblems her.
+-->
 
 
 #  {.plain}
