@@ -1000,7 +1000,13 @@ Bemerkungen
 
 # Modellformulierung
 \footnotesize
-\begin{definition}[Gesamtvarianz]
+\setstretch{1.0}
+\vspace{2mm}
+\begin{definition}[Gesamtvarianzzerlegung der Faktorenanalyse]
+\setlength{\abovedisplayskip}{1pt}
+\setlength{\belowdisplayskip}{1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
 Gegeben sei ein Faktorenanalysemodell in struktureller Form
 \begin{equation}
 y=\mu+Lx+\varepsilon
@@ -1011,23 +1017,35 @@ x\sim(0_p,I_p),
 \quad\text{und}\quad
 x\perp\varepsilon.
 \end{equation}
-Dann wird
+Dann heißen
 \begin{equation}
-\mathbb{G} := \sum_{j=1}^m \mathbb{V}(y_j) = \sum_{j=1}^m \sum_{k=1}^p l_{jk}^2 + \sum_{j=1}^m \psi_j
+\mathbb{G}:=\sum_{j=1}^{m}\mathbb{V}(y_j)
+=\operatorname{tr}(\mathbb{C}(y))
 \end{equation}
-die \textit{Gesamtvarianz von $y$} genannt.
+die \textit{Gesamtvarianz von $y$},
+\begin{equation}
+\mathbb{F}:=\sum_{j=1}^{m}h_j^2
+=\sum_{j=1}^{m}\sum_{k=1}^{p}l_{jk}^2
+\end{equation}
+die \textit{faktorbasierte Varianz von $y$} und
+\begin{equation}
+\mathbb{E}:=\sum_{j=1}^{m}\psi_j
+\end{equation}
+die \textit{fehlerbasierte Varianz von $y$}.
 \end{definition}
-
+\vspace{-1mm}
 Bemerkungen
 
-* Die Gesamtvarianz des Datenvektors ist definiert als die Summe der Varianzen
-der Datenkomponenten
-* Die Gesamtvarianz entspricht damit der *Spur (trace)* der marginalen
-Datenkovarianzmatrix.
-* Für die Gesamtvarianz gilt mnemonisch also
+* Mit der Varianzzerlegung der faktoranalytischen Datenkomponenten gilt
 \begin{equation}
-\mbox{ Gesamtvarianz } = \mbox{ Summe der Kommunalitäten } + \mbox{ Summe der Spezifitäten. }
+\mathbb{G}=\sum_{j=1}^{m}\left(h_j^2+\psi_j\right)=\mathbb{F}+\mathbb{E}.
 \end{equation}
+* Mnemonisch gilt also
+\begin{equation}
+\text{Gesamtvarianz}=\text{Summe der Kommunalitäten}+\text{Summe der Spezifitäten}.
+\end{equation}
+* $\mathbb{E}$ ist nicht mit dem Erwartungswertoperator $\mathbb{E}(\cdot)$ zu
+  verwechseln.
 
 # Modellformulierung
 \footnotesize
@@ -1850,11 +1868,12 @@ $\hat{L} = (\hat{l}_{jk}) \in \mathbb{R}^{m \times p}$ und
 $\hat{\Psi} = \operatorname{diag}(\hat{\psi}_1,\ldots,\hat{\psi}_m)$ die
 Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$. Dann heißen
 \begin{equation}
-G := \sum_{j=1}^{m} c_{jj}
+G:=\sum_{j=1}^{m}c_{jj}=\operatorname{tr}(C)
 \end{equation}
 die \textit{Gesamtstichprobenvarianz},
 \begin{equation}
-F := \sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+F:=\sum_{j=1}^{m}\hat{h}_j^2
+=\sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
 \end{equation}
 die \textit{faktorbasierte Stichprobenvarianz} und
 \begin{equation}
@@ -1862,6 +1881,11 @@ E := \sum_{j=1}^{m}\hat{\psi}_j
 \end{equation}
 die \textit{fehlerbasierte Stichprobenvarianz}.
 \end{definition}
+
+Bemerkung
+
+* $G$, $F$ und $E$ sind die Stichprobenentsprechungen von $\mathbb{G}$,
+  $\mathbb{F}$ und $\mathbb{E}$.
 
 # Modellevaluation | Erklärter Varianzanteil
 \footnotesize
@@ -1876,7 +1900,7 @@ vorangehenden Definition. Dann gilt
 G = F + E.
 \end{equation}
 Seien weiterhin $\lambda_1,\ldots,\lambda_p$ die $p$ größten, absteigend
-geordneten Eigenwerte von $C$, dann gilt
+geordneten Eigenwerte von $C$. Dann gilt
 \begin{equation}
 F = \sum_{k=1}^{p}\lambda_k.
 \end{equation}
@@ -1889,67 +1913,44 @@ der absolute Varianzbeitrag des $k$-ten Faktors zu $F$.
 \end{theorem}
 
 \footnotesize
-Bemerkung
+Bemerkungen
 
-* Analogie zur Varianzanalyse: $G = F + E$ entspricht
-  $\mathrm{SQT} = \mathrm{SQB} + \mathrm{SQW}$.
+* $G=F+E$ ist das Stichprobenanalogon der Gesamtvarianzzerlegung
+  $\mathbb{G}=\mathbb{F}+\mathbb{E}$.
+* In Analogie zur Varianzanalyse entspricht $G=F+E$ der Zerlegung
+  $\mathrm{SQT}=\mathrm{SQB}+\mathrm{SQW}$.
 
 # Modellevaluation | Erklärter Varianzanteil
-\scriptsize
+\footnotesize
+\setstretch{1.1}
 \underline{Beweis}
 
-Wir erinnern zunächst daran, dass die Diagonalelemente von $\hat{L}\hat{L}^T$
-durch
+Mit der Definition der Kommunalitäts- und Spezifitätsschätzer gilt für
+$j=1,\ldots,m$
 \begin{equation}
-\sum_{k=1}^p \hat{l}_{jk}^2
+\hat{\psi}_j=c_{jj}-\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+=c_{jj}-\hat{h}_j^2.
 \end{equation}
-gegeben sind, wovon man sich durch Betrachtung der Einträge von
-$\hat{L}\hat{L}^T$ überzeugt:
+Durch Summation über die $m$ Datenkomponenten ergibt sich somit
 \begin{equation}
-\begin{split}
-\hat{L}\hat{L}^T
-=
-\begin{pmatrix}
-\hat{l}_{11} & \cdots & \hat{l}_{1p} \\
-\hat{l}_{21} & \cdots & \hat{l}_{2p} \\
-\vdots & \ddots & \vdots \\
-\hat{l}_{m1} & \cdots & \hat{l}_{mp} \\
-\end{pmatrix}
-\begin{pmatrix}
-\hat{l}_{11} & \cdots & \hat{l}_{m1} \\
-\hat{l}_{12} & \cdots & \hat{l}_{m2} \\
-\vdots & \ddots & \vdots \\
-\hat{l}_{1p} & \cdots & \hat{l}_{mp} \\
-\end{pmatrix} 
-=
-\begin{pmatrix}
-\sum_{k=1}^p \hat{l}_{1k}^2             & \sum_{k=1}^p \hat{l}_{1k}\hat{l}_{2k}     & \cdots    & \sum_{k=1}^p \hat{l}_{1k}\hat{l}_{mk}     \\
-\sum_{k=1}^p \hat{l}_{2k}\hat{l}_{1k}   & \sum_{k=1}^p \hat{l}_{2k}^2               & \cdots    & \sum_{k=1}^p \hat{l}_{2k}\hat{l}_{mk}     \\
-\vdots                                  & \cdots                                    &  \ddots   & \vdots                                    \\
-\sum_{k=1}^p \hat{l}_{mk}\hat{l}_{1k}   & \sum_{k=1}^p \hat{l}_{mk}\hat{l}_{2k}     & \cdots    & \sum_{k=1}^p \hat{l}_{mk}^2               \\
-\end{pmatrix}
-\end{split}
+G=\sum_{j=1}^{m}c_{jj}
+=\sum_{j=1}^{m}\left(\hat{h}_j^2+\hat{\psi}_j\right)
+=\sum_{j=1}^{m}\hat{h}_j^2+\sum_{j=1}^{m}\hat{\psi}_j
+=F+E.
 \end{equation}
-Die Identität $G=F+E$ folgt aus der Übereinstimmung der Diagonalelemente von $C$
-und $\hat{L}\hat{L}^T+\hat{\Psi}$, die durch die Definition der
-Spezifitätsschätzer
+
+Um als Nächstes
 \begin{equation}
-\hat{\psi}_j := c_{jj} - \sum_{k = 1}^p \hat{l}_{jk}^2 \mbox{ für } j = 1,...,m
-\end{equation}
-hergestellt wird. Um als Nächstes
-\begin{equation}
-F = \sum_{k=1}^p \lambda_k
+F=\sum_{k=1}^{p}\lambda_k
 \end{equation}
 zu zeigen, halten wir zunächst fest, dass mit der Definition des
 Hauptkomponentenschätzers $\hat{L}$ die Summe der quadrierten Einträge in der
 $k$-ten Spalte von $\hat{L}$ gleich der Summe der quadrierten Einträge in der
-$k$-ten Spalte von $Q_p\Lambda_p^{1/2}$ ist.
-
-# Modellevaluation | Erklärter Varianzanteil
-\scriptsize
-\underline{Beweis (fortgeführt)}
-
-Dies mag man sich zum Beispiel für $m = 5$ und $p = 2$ verdeutlichen:
+$k$-ten Spalte von $Q_p\Lambda_p^{1/2}$ ist. Dies mag man sich zum Beispiel
+für $m=5$ und $p=2$ verdeutlichen.
+\begingroup
+\renewcommand{\arraystretch}{1.3}
+\setlength{\arraycolsep}{3pt}
 \begin{equation}
 \begin{split}
 \hat{L} = Q_p\Lambda_p^{1/2} \Leftrightarrow
@@ -1978,34 +1979,42 @@ q_{51} & q_{52} \\
 \sqrt{\lambda_{1}}q_{31} & \sqrt{\lambda_{2}}q_{32} \\
 \sqrt{\lambda_{1}}q_{41} & \sqrt{\lambda_{2}}q_{42} \\
 \sqrt{\lambda_{1}}q_{51} & \sqrt{\lambda_{2}}q_{52} \\
-\end{pmatrix}
+\end{pmatrix}.
 \end{split}
 \end{equation}
-Weiterhin halten wir fest, dass, wenn $q_k$ für $k = 1,\ldots,p$ die $k$-te
-Spalte von $Q_p$ bezeichnet, aufgrund der Orthonormalität von $Q$ folgt, dass
-\begin{equation}
-q_k^Tq_k = \sum_{j = 1}^m q_{jk}^2 = 1.
-\end{equation}
-Dann ergibt sich für die Summe der Diagonalelemente von $\hat{L}\hat{L}^T$ aber
-\begin{equation}
-F
-= \sum_{j=1}^m \sum_{k=1}^p \hat{l}_{jk}^2
-= \sum_{k=1}^p \sum_{j=1}^m \hat{l}_{jk}^2
-= \sum_{k=1}^p \sum_{j=1}^m \left(\sqrt{\lambda_k}q_{jk}\right)^2
-= \sum_{k=1}^p \lambda_k\sum_{j=1}^m q_{jk}^2
-= \sum_{k=1}^p \lambda_k
-\end{equation}
-Die Tatsache, dass der $k$-te Eigenwert $\lambda_k$ von $C$ dabei der absolute
-Beitrag zur durch den $k$-ten Faktor erklärten Gesamtstichprobenvarianz ist,
-ergibt sich dabei durch die Einsicht, dass der Beitrag des $k$-ten Faktors in der
-$k$-ten Spalte von $\hat{L}$ enkodiert ist und obige Gleichungskette impliziert,
-dass
-\begin{equation}
-\sum_{j=1}^m \hat{l}_{jk}^2 = \lambda_k \mbox{ für } k = 1,...,p.
-\end{equation}
+\endgroup
 
- 
+# Modellevaluation | Erklärter Varianzanteil
+\footnotesize
+\underline{Beweis (fortgeführt)}
 
+Allgemein gilt also
+\begin{equation}
+\hat{l}_{jk}=\sqrt{\lambda_k}q_{jk}
+\qquad\text{für }j=1,\ldots,m\text{ und }k=1,\ldots,p.
+\end{equation}
+Weiterhin halten wir fest, dass, wenn $q_k$ für $k=1,\ldots,p$ die $k$-te
+Spalte von $Q_p$ bezeichnet, aufgrund der Orthonormalität der Spalten von $Q_p$
+gilt
+\begin{equation}
+q_k^Tq_k=\sum_{j=1}^{m}q_{jk}^2=1.
+\end{equation}
+Für die Summe der quadrierten Einträge in der $k$-ten Spalte von $\hat{L}$
+ergibt sich somit
+\begin{equation}
+\sum_{j=1}^{m}\hat{l}_{jk}^{\,2}
+=\sum_{j=1}^{m}\left(\sqrt{\lambda_k}q_{jk}\right)^2
+=\lambda_k\sum_{j=1}^{m}q_{jk}^2
+=\lambda_k.
+\end{equation}
+Der $k$-te Eigenwert $\lambda_k$ von $C$ entspricht also dem absoluten
+Varianzbeitrag des $k$-ten Faktors zur faktorbasierten Stichprobenvarianz.
+Für die faktorbasierte Stichprobenvarianz ergibt sich damit schließlich
+\begin{equation}
+F=\sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+=\sum_{k=1}^{p}\sum_{j=1}^{m}\hat{l}_{jk}^{\,2}
+=\sum_{k=1}^{p}\lambda_k.
+\end{equation}
 
 # Modellevaluation | Erklärter Varianzanteil
 \footnotesize
@@ -2361,8 +2370,6 @@ Offene Frage: Schnitt vor oder nach dem dritten Faktor?
   @jolliffe2002 [S. 117].
 
 
-
-<!--
 #
 \vfill
 \setstretch{2.2}
@@ -2430,17 +2437,20 @@ Faktorenrotation als semiformal-induktiver Ansatz der Faktorenanalyse
 Motivation
 
 \footnotesize
-* Grundlegendes Problem des (normalverteilungsfreien) Faktorenanalysemodells
+\setstretch{1.18}
+* Wir suchen eine interpretierbare Orientierung der Faktoren im
+  normalverteilungsfreien Faktorenanalysemodell
 \begin{equation}
-y = \mu + Lx + \varepsilon
+y = \mu + Lx + \varepsilon.
 \end{equation}
-ist die Wahl einer interpretierbaren Orientierung der Faktoren.
 
-* Nach \thmref{thm:nichtidentifizierbarkeit-und-kovarianzinvarianz} gilt für
+* Für eine beliebige orthogonale Matrix $Q\in\mathbb R^{p\times p}$ definieren
+  wir
 \begin{equation}
-\tilde{y} = \mu + \tilde{L}\tilde{x} + \varepsilon \mbox{ mit } \tilde{L} := LQ \mbox{ und } \tilde{x} := Q^Tx
+\tilde{y} := \mu + \tilde{L}\tilde{x} + \varepsilon \mbox{ mit } \tilde{L} := LQ \mbox{ und } \tilde{x} := Q^Tx.
 \end{equation}
-mit einer beliebigen orthogonalen Matrix $Q \in \mathbb{R}^{p \times p}$, dass
+
+* Nach \thmref{thm:nichtidentifizierbarkeit-und-kovarianzinvarianz} gilt dann
 \begin{equation}
 y = \tilde{y} \mbox{ und } \mathbb{C}(\tilde{y}) = \mathbb{C}(y).
 \end{equation}
@@ -2450,6 +2460,21 @@ y = \tilde{y} \mbox{ und } \mathbb{C}(\tilde{y}) = \mathbb{C}(y).
 
 * Hat man einen Schätzer $\hat{L}$ vorliegen, so ist also auch jedes $\hat{L}Q$
   ein möglicher Schätzer.
+
+* Für den unrotierten Hauptkomponentenschätzer gilt
+  $\sum_{j=1}^m\hat l_{jk}^{\,2}=\lambda_k$.
+
+* Bei orthogonaler Rotation bleibt die gesamte faktorbasierte
+  Stichprobenvarianz $F$ unverändert, denn
+\begin{equation}\notag
+\operatorname{tr}\left((\hat LQ)(\hat LQ)^T\right)
+=\operatorname{tr}\left(\hat LQQ^T\hat L^T\right)
+=\operatorname{tr}\left(\hat L\hat L^T\right)
+=F.
+\end{equation}
+
+* Die absoluten Varianzbeiträge der einzelnen Faktoren können sich jedoch
+  ändern.
 
 * Es stellt sich also die Frage, welche Form ein "guter"
   Faktorladungsmatrixschätzer haben soll.
@@ -2461,16 +2486,17 @@ y = \tilde{y} \mbox{ und } \mathbb{C}(\tilde{y}) = \mathbb{C}(y).
 \vspace{2mm}
 Einfachstruktur nach @thurstone1947 (S. 335)
 \vspace{2mm}
-```{r, echo = FALSE, out.width = "65%", fig.align = "center", eval = FALSE, include = FALSE}
+```{r, echo = FALSE, out.width = "65%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-thurstone-simple-structure.png")
 ```
 
 
 # Modellinterpretation
-\vspace{1mm}
+\vspace{2mm}
 Moderne Interpretation der Einfachstruktur nach @thurstone1947
 \vspace{-1mm}
 \footnotesize
+\setstretch{1.18}
 
 * Per Datenkomponente sind Faktorladungen gewünscht, die eine möglichst
   eindeutige Faktorzuordnung erlauben.
@@ -2499,33 +2525,58 @@ Moderne Interpretation der Einfachstruktur nach @thurstone1947
 \end{equation}
 * Erste Mathematisierungsversuche finden sich
   bei @carroll1953, @kaiser1958, @crawford1970.
-* Matrizen mit vielen Nulleinträgen und wenigen von null verschiedenen Einträgen
-  nennt man *dünn besetzte Matrizen (sparse matrices)*.
-* @rohe2023 schreiben entsprechend *"Varimax estimates a sparse basis"*
-* @goretzko2025 schlagen die direkte Einfachstrukturschätzung durch Regularisierung vor.
+* `\resizebox{\linewidth}{\height}{`{=latex}Matrizen mit vielen Nulleinträgen
+  und wenigen von null verschiedenen Einträgen nennt man *dünn besetzte
+  Matrizen (sparse matrices)*.`}`{=latex}
+* @rohe2023 [S. 1041, Abb. 3] schreiben entsprechend *"Varimax estimates a sparse
+  basis"*.
+* @goretzko2025 schlägt die direkte Einfachstrukturschätzung durch
+  Regularisierung vor.
 * Eindeutige Zuordnungen von Items zu Faktoren induzieren dann Cluster von
   Items.
 * Die Items eines Clusters laden jeweils hoch auf einen Faktor.
 * Durch Inspektion der Clusteritems hofft man auf Inspiration zu einer
   inhaltlichen Faktorinterpretation.
 * Man hätte also auch einfach eine Clusteranalyse durchführen können.
-* $Q^Tx$ beschreibt denselben Faktorvektor bezüglich einer anderen
-  Orthonormalbasis.
-* Es geht um das Muster der Projektionen der itemspezifischen Faktorladungen auf
-  (nicht) orthogonale Basen.
+* Durch Transformation der Faktorladungsmatrix versucht man, Einfachstruktur
+  zu erreichen.
+* Bei *orthogonalen Rotationen* bleiben die Faktoren unkorreliert.
+* Bei *obliquen Rotationen* dürfen die Faktoren miteinander korrelieren.
 \vspace{-2mm}
 
-Faktorenrotationsansätze sind ein weites Feld. Wir fokussieren im Folgenden auf
+Faktorenrotationsansätze sind ein weites Feld. Wir beschränken uns im
+Folgenden auf
 \vspace{-2mm}
 
 (1) den Begriff einer Vektorraumorthonormalbasis am Beispiel von $\mathbb{R}^2$,
 (2) den Begriff der Orthonormalbasisprojektion,
-(3) Orthomaxverfahren ("orthogonale Rotationen") zur Auswahl einer
-Einfachstruktur.
+(3) `\resizebox{\linewidth}{\height}{`{=latex}Orthomaxverfahren zur Bestimmung
+    einer orthogonal rotierten Faktorladungsmatrix mit möglichst guter
+    Einfachstruktur.`}`{=latex}
 
 # Modellinterpretation
-\vspace{2mm}
-Intuition zu "orthogonalen und obliquen Rotationen"
+\vspace{1mm}
+Intuition zu orthogonalen und obliquen Rotationen
+\vspace{-2mm}
+
+\footnotesize
+\setstretch{1.1}
+\begin{equation}\notag
+\hat{L}_o=\hat L Q
+\quad\text{mit}\quad
+Q=\frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1 & 1\\
+-1 & 1
+\end{pmatrix}
+\qquad\text{und}\qquad
+\hat{L}_q=\hat L B
+\quad\text{mit}\quad
+B=\begin{pmatrix}
+1 & 0.4\\
+0.6 & 1
+\end{pmatrix}.
+\end{equation}
 
 ```{r, eval = FALSE, include = FALSE}
 set.seed(3)
@@ -2607,7 +2658,7 @@ for(i in 1:length(Bs)){
   y0        = 0,
   x1        = B[1,1],
   y1        = B[1,2],
-  lw        = 2,
+  lwd       = 2,
   angle     = 30,
   length    = .1,
   col       = "gray")
@@ -2616,7 +2667,7 @@ for(i in 1:length(Bs)){
   y0        = 0,
   x1        = B[2,1],
   y1        = B[2,2],
-  lw        = 2,
+  lwd       = 2,
   angle     = 30,
   length    = .1,
   col       = "gray")
@@ -2624,8 +2675,9 @@ for(i in 1:length(Bs)){
 dev.off()
 ```
 
+\vspace{-2mm}
 \tiny
-\begin{equation*}
+\begin{equation}\notag
 \hat{L} =
 \begin{pmatrix*}[r]
 0.88 & -0.15\\
@@ -2638,7 +2690,7 @@ dev.off()
 0.13 & 0.96
 \end{pmatrix*}
 \quad\quad\quad\quad\quad\quad\quad\quad\quad\quad
-\hat{L}_{\mathrm{o}} =
+\hat{L}_o =
 \begin{pmatrix*}[r]
 0.73 & 0.52\\
 0.57 & 0.79\\
@@ -2650,7 +2702,7 @@ dev.off()
 -0.59 & 0.78
 \end{pmatrix*}
 \quad\quad\quad\quad\quad\quad\quad\quad\quad\quad
-\hat{L}_{\mathrm{q}} =
+\hat{L}_q =
 \begin{pmatrix*}[r]
 0.80 & 0.21\\
 1.06 & 0.54\\
@@ -2661,11 +2713,19 @@ dev.off()
 0.62 & 1.02\\
 0.71 & 1.02
 \end{pmatrix*}
-\end{equation*}
-\vspace{-1mm}
-```{r, echo = FALSE, out.width = "100%", fig.align = "center", eval = FALSE, include = FALSE}
+\end{equation}
+\vspace{-6mm}
+```{r, echo = FALSE, out.width = "100%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-orthogonale-und-oblique-rotationen.pdf")
 ```
+\vspace{-5mm}
+\footnotesize
+
+* Die grauen Pfeile zeigen die transformierten Ladungsvektoren $(1,0)$ und
+  $(0,1)$.
+* `\resizebox{\linewidth}{\height}{`{=latex}Die orthogonale Transformation
+  erhält den Winkel zwischen den beiden Vektoren, die oblique Transformation
+  verändert ihn.`}`{=latex}
 
 # Modellinterpretation
 \footnotesize
@@ -2756,14 +2816,14 @@ c_1 = x^Tb_1 = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix} \begin{pm
 c_2 = x^Tb_2 = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix} \begin{pmatrix} 0 \\ 1 \end{pmatrix} = \frac{2}{3}
 \end{equation}
 Offenbar lässt sich $x \in \mathbb{R}^2$ also schreiben als
-\begin{equation*}
+\begin{equation}\notag
 x
 = \sum_{i=1}^2 c_i b_i
 = c_1b_1 + c_2b_2
 = \frac{1}{3} \begin{pmatrix} 1 \\ 0 \end{pmatrix} +  \frac{2}{3} \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 = \begin{pmatrix} \frac{1}{3} \\ 0 \end{pmatrix} +   \begin{pmatrix} 0 \\ \frac{2}{3} \end{pmatrix}
 = \begin{pmatrix} \frac{1}{3} \\ \frac{2}{3} \end{pmatrix}
-\end{equation*}
+\end{equation}
 
 
 # Modellinterpretation
@@ -2821,7 +2881,7 @@ c_2
 = \frac{1}{3\sqrt{2}} \approx 0.24
 \end{equation}
 Offenbar lässt sich $x \in \mathbb{R}^2$ also auch schreiben als
-\begin{equation*}
+\begin{equation}\notag
 x
 = \sum_{i=1}^2 c_i b_i
 = c_1b_1 + c_2b_2
@@ -2832,13 +2892,13 @@ x
 = \begin{pmatrix} \frac{3}{6} - \frac{1}{6} \\ \frac{3}{6} + \frac{1}{6} \end{pmatrix}
 = \begin{pmatrix} \frac{2}{6} \\ \frac{4}{6} \end{pmatrix}
 = \begin{pmatrix} \frac{1}{3} \\ \frac{2}{3} \end{pmatrix}
-\end{equation*}
+\end{equation}
 
 # Modellinterpretation
 \vspace{2mm}
 Visualisierung von Beispiel (1) und Beispiel (2)
 
-```{r, echo = FALSE, out.width = "95%", fig.align = "center", eval = FALSE, include = FALSE}
+```{r, echo = FALSE, out.width = "95%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-orthonormalbasenprojektion.pdf")
 ```
 
@@ -2854,97 +2914,103 @@ Grundidee
 * Grundidee ist es, eine Faktorraumbasis zu identifizieren, für die $\hat{L}$
   eine Einfachstruktur hat.
 * Dazu interpretiert man zunächst die Zeilen von $\hat{L}$ als (transponierte)
-  Vektoren in $\mathbb{R}^k$ .
+  Vektoren in $\mathbb{R}^p$.
 * Man betrachtet also die Faktorladungen jedes Items als Koordinaten bezüglich
-  der Standardbasis von $\mathbb{R}^k$ .
-* Man möchte einen alternativen Koordinatensatz erhalten, so dass das
+  der Standardbasis von $\mathbb{R}^p$.
+* Man möchte einen alternativen Koordinatensatz erhalten, sodass das
   entsprechende $\hat{L}_M$ Einfachstruktur hat.
-* Dazu probiert man verschiedene Orthonormalbasen aus und inspiziert die sich
-  ergebenden Formen von $\hat{L}_M$ .
-* Wenn ein solches $\hat{L}_M$ die bestmögliche Einfachstruktur hat, stoppt man
-  die Orthonormalbasensuche.
+* Dazu bewertet man den Grad der Einfachstruktur von $\hat L_M$ mithilfe einer
+  Zielfunktion.
+* Man sucht eine Orthonormalbasis, für die diese Zielfunktion einen möglichst
+  großen Wert annimmt.
 
 \small
 Technische Umsetzung
 \footnotesize
 
-* Sei $\hat{l}_j^T \in \mathbb{R}^{1\times k}$ eine Zeile von $\hat{L}$ , also
-  $\hat{l}_j \in \mathbb{R}^{k}$ mit Einträgen als Koordinaten bezüglich der
-  Standardbasis
-* Sei $M \in \mathbb{R}^{k \times k}$ nun eine Matrix, deren Spalten
-  $m_1,...,m_k$ eine Orthonormalbasis von $\mathbb{R}^k$ bilden.
-* Nach Definition ist $M$ dann eine Orthogonalmatrix, es gilt also $M^TM = I_k$.
-* Weiterhin ergeben sich die Koordinaten $c_1,...,c_k$ von $\hat{l}_j$ bezüglich
+* Sei $\hat{l}_j^T \in \mathbb{R}^{1\times p}$ eine Zeile von $\hat{L}$, also
+  $\hat{l}_j \in \mathbb{R}^{p}$ mit Einträgen als Koordinaten bezüglich der
+  Standardbasis.
+* Sei $M \in \mathbb{R}^{p \times p}$ nun eine Matrix, deren Spalten
+  $m_1,...,m_p$ eine Orthonormalbasis von $\mathbb{R}^p$ bilden.
+* Nach Definition ist $M$ dann eine Orthogonalmatrix, es gilt also $M^TM = I_p$.
+* Weiterhin ergeben sich die Koordinaten $c_1,...,c_p$ von $\hat{l}_j$ bezüglich
   der von $M$ repräsentierten Basis als
 \begin{equation}
 (\hat{l}_{j,M})^T
-= \begin{pmatrix} c_1 & \cdots & c_k \end{pmatrix}
-= \begin{pmatrix} \hat{l}_j^T m_1 & \cdots &  \hat{l}_j^Tm_k \end{pmatrix}
-= \hat{l}_j^T \begin{pmatrix} m_1 & \cdots & m_k \end{pmatrix}
+= \begin{pmatrix} c_1 & \cdots & c_p \end{pmatrix}
+= \begin{pmatrix} \hat{l}_j^T m_1 & \cdots &  \hat{l}_j^Tm_p \end{pmatrix}
+= \hat{l}_j^T \begin{pmatrix} m_1 & \cdots & m_p \end{pmatrix}
 = \hat{l}_j^T M
 \end{equation}
 * Für alle Zeilen von $\hat{L}$ simultan, also alle itemspezifischen
-  Faktorladungen, ergibt sich $\hat{L}_M = \hat{L}M$ .
-* Man sucht also ein $M \in \mathbb{R}^{k\times k}$ mit $M^TM = I_k$ , so dass
+  Faktorladungen, ergibt sich $\hat{L}_M = \hat{L}M$.
+* Man sucht also ein $M \in \mathbb{R}^{p\times p}$ mit $M^TM = I_p$, sodass
   $\hat{L}_M$ für festes $\hat{L}$ Einfachstruktur hat.
 * Man misst den Grad der Einfachstruktur von $\hat{L}_M$ als Funktion von $M$
-  dabei mit einer *Orthomaxzielfunktion*
+  dabei mit einer *Orthomaxzielfunktion*.
 
 # Modellinterpretation
 \footnotesize
 \begin{definition}[Orthomaxverfahren]
 \justifying
-Es sei $\hat{L} \in \mathbb{R}^{m \times k}$ ein Faktorladungsmatrixschätzer und
-$\phi$ eine Funktion, die für eine Matrix $M \in \mathbb{R}^{k \times k}$ den
-Grad der
-Einfachstruktur von $\hat{L}M$ misst. Dann entspricht das
-\textit{Orthomaxverfahren}
-dem restringierten nichtlinearen Optimierungsproblem
+Es sei $\hat L\in\mathbb R^{m\times p}$ ein Faktorladungsmatrixschätzer und
+$\phi$ für eine feste Wahl des Parameters $w$ die im Folgenden definierte
+Orthomaxzielfunktion. Dann entspricht das \textit{Orthomaxverfahren} dem
+restringierten nichtlinearen Optimierungsproblem
 \begin{equation}
-\mbox{max}\, \phi(M) \mbox { unter der Nebenbedingung } M^TM = I_k.
+\max_M\phi(M)
+\quad\text{unter der Nebenbedingung}\quad
+M^TM=I_p.
 \end{equation}
 \end{definition}
 
 Bemerkungen
 
-* Die Nebenbedingung $M^TM = I_k$ stellt sicher, dass $M$ eine Orthonormalbasis
-  repräsentiert.
-* Es gibt verschiedene Zielfunktionen, die den Einfachstrukturgrad von
-  $\hat{L}M$ mehr oder weniger gut messen.
-* Wir listen diese Zielfunktionen im Folgenden, betrachten aber nur die
-  Varimaxvariante genauer.
+* Die Nebenbedingung stellt sicher, dass die Spalten von $M$ eine
+  Orthonormalbasis von $\mathbb R^p$ bilden.
+* Die Orthomaxzielfunktion misst den Grad der Einfachstruktur von
+  $\hat L_M=\hat L M$.
+* Verschiedene Wahlen des Parameters $w$ ergeben verschiedene Orthomaxverfahren.
+* Wir betrachten im Folgenden insbesondere das Varimaxverfahren mit $w=1$.
 
 # Modellinterpretation
 \footnotesize
 \begin{definition}[Orthomaxzielfunktion]
-Für einen Faktorladungsmatrixschätzer $\hat{L} \in \mathbb{R}^{m \times k}$ und
-eine Matrix $M \in \mathbb{R}^{k\times k}$ mit $M^TM = I_k$ sei
+Für einen Faktorladungsmatrixschätzer $\hat L\in\mathbb R^{m\times p}$ und eine
+Matrix $M\in\mathbb R^{p\times p}$ sei
 \begin{equation}
-\hat{L}_M := \hat{L}M =: \left(\ell_{ij}\right)_{1 \le i \le m, 1 \le j \le k} \in \mathbb{R}^{m \times k}
+\hat L_M:=\hat L M
+=:\left(\ell_{jk}\right)_{1\leq j\leq m,\;1\leq k\leq p}
+\in\mathbb R^{m\times p}
 \end{equation}
 die \textit{transformierte Faktorladungsmatrix}. Dann ist die
 \textit{Orthomaxzielfunktion} definiert als
 \begin{equation}
-\phi : \mathbb{R}^{k \times k} \to \mathbb{R},
-M \mapsto \phi(M)
- = \sum_{j=1}^k \left(\sum_{i=1}^m \frac{1}{m} \ell^4_{ij} - \frac{w}{m^2}\left(\sum_{i=1}^m \ell_{ij}^2 \right)^2\right)
+\phi:\mathbb R^{p\times p}\to\mathbb R,
+\qquad M\mapsto\phi(M)
+=\sum_{k=1}^p\left(
+\frac1m\sum_{j=1}^m\ell_{jk}^4
+-\frac{w}{m^2}\left(\sum_{j=1}^m\ell_{jk}^2\right)^2
+\right).
 \end{equation}
 Weiterhin wird $\phi$ für
 \begin{itemize}
 \item $w := 0$ \textit{Quartimaxzielfunktion},
 \item $w := m$ \textit{Faktorparsimonitätszielfunktion},
-\item $w := k/2$ \textit{Equamaxzielfunktion},
-\item $w := 1$ \textit{Varimaxzielfunktion}.
+\item $w := p/2$ \textit{Equamaxzielfunktion},
+\item $w := 1$ \textit{Varimaxzielfunktion}
 \end{itemize}
 genannt.
 \end{definition}
 \vspace{-1mm}
 Bemerkungen
 
-* Die Einträge $\ell_{ij}$ von $\hat{L}_M$ sind von $M$ abhängig, zur
+* Die Einträge $\ell_{jk}$ von $\hat{L}_M$ sind von $M$ abhängig, zur
   Vereinfachung der Notation bleibt dies implizit.
-* Es stellt sich die Frage, inwieweit die funktionalen Formen von $\phi$ die
-  Sparseness von $\hat{L}_M$ messen.
+* `\resizebox{\linewidth}{\height}{`{=latex}Es stellt sich die Frage,
+  inwieweit die verschiedenen funktionalen Formen von $\phi$ die dünne
+  Besetzung von $\hat L_M$ messen.`}`{=latex}
 * Zumindest der Varimaxfall kann einigermaßen sinnvoll begründet werden, wie
   folgendes Theorem zeigt.
 
@@ -2953,34 +3019,33 @@ Bemerkungen
 \begin{theorem}[Varimaxzielfunktion]
 \justifying
 \normalfont
-Für $j = 1,...,k$ sei
+Für $k = 1,\ldots,p$ sei
 \begin{equation}
-\mbox{SQL}_j = \sum_{i=1}^m \left(\ell_{ij}^2 - \frac{1}{m}\sum_{i=1}^m \ell_{ij}^2 \right)^2
+\mathrm{SQL}_k = \sum_{j=1}^m \left(\ell_{jk}^2 - \frac{1}{m}\sum_{r=1}^m \ell_{rk}^2 \right)^2
 \end{equation}
 die Summe der quadrierten Abweichungen der quadrierten Faktorladungen vom
-Mittelwert
-der quadrierten Faktorladungen von Faktor $j$. Die Maximierung der
+Mittelwert der quadrierten Faktorladungen von Faktor $k$. Die Maximierung der
 Varimaxzielfunktion ist äquivalent zur Maximierung der Summenfunktion
 \begin{equation}
-\varphi : \mathbb{R}^{k \times k } \to \mathbb{R}, M \mapsto \varphi(M) := \sum_{j = 1}^k \mbox{SQL}_j
+\varphi : \mathbb{R}^{p \times p } \to \mathbb{R}, M \mapsto \varphi(M) := \sum_{k = 1}^p \mathrm{SQL}_k
 \end{equation}
-unter der Nebenbedingung $M^TM = I_k$, also zur Lösung des restringierten
+unter der Nebenbedingung $M^TM = I_p$, also zur Lösung des restringierten
 nichtlinearen Optimierungsproblems
 \begin{equation}
-\mbox{max}\, \varphi(M) \mbox { unter der Nebenbedingung } M^TM = I_k.
+\max_M\varphi(M)\quad\text{unter der Nebenbedingung}\quad M^TM=I_p.
 \end{equation}
 \end{theorem}
 
 Bemerkungen
 
-* Die Einträge $\ell_{ij}$ der transformierten Faktorladungsmatrix $\hat{L}_M$
-  sind von $M$ abhängig, zur Vereinfachung der Notation bleibt dies implizit.
-* $\mbox{SQL}_j/m$ ist die mit $1/m$ normierte Varianz der quadrierten Ladungen
-  von Faktor $j$ über Items.
-* Hier werden quadrierte Ladungen über Items verglichen. Die Streuung der
-  Faktorwerte über Testpersonen ist davon zu unterscheiden.
-* Intuitiv präferiert die Varimaxzielfunktion also Lösungen "hoher Varianz der
-  quadrierten Faktorladungen".
+* Die Einträge $\ell_{jk}$ der transformierten Ladungsmatrix $\hat L_M$ hängen
+  von $M$ ab.
+* $\mathrm{SQL}_k/m$ ist die Varianz der quadrierten Ladungen von Faktor $k$
+  über die $m$ Items.
+* Varimax maximiert die Summe dieser Varianzen über alle Faktoren.
+* Davon zu unterscheiden ist die Streuung der Faktorwerte über Testpersonen.
+* Abschnitt 4.5.1 des Skripts erläutert den Algorithmus der **R**-Funktion
+  `varimax()` im Detail.
 
 
 
@@ -2989,34 +3054,33 @@ Bemerkungen
 \footnotesize
 \underline{Beweis}
 
-Für $i = 1,...,m$ und $j = 1,...,k$ sei zur Vereinfachung der Notation
+Für $j = 1,\ldots,m$ und $k = 1,\ldots,p$ sei zur Vereinfachung der Notation
 \begin{equation}
-s_{ij} := \ell_{ij}^2
+s_{jk} := \ell_{jk}^2
 \end{equation}
-die quadrierte Ladung des $j$ten Faktors auf das $i$te Item. Weiterhin sei
+die quadrierte Ladung des $k$-ten Faktors auf das $j$-te Item. Weiterhin sei
 \begin{equation}
-\bar{s}_j := \frac{1}{m}\sum_{i=1}^m s_{ij}
+\bar{s}_k := \frac{1}{m}\sum_{j=1}^m s_{jk}
 \end{equation}
-der Mittelwert der quadrierten Faktorladungen des $j$ten Faktors über Items,
-also der Mittelwert der quadrierten Einträge der $j$ten *Spalte* der
+der Mittelwert der quadrierten Faktorladungen des $k$-ten Faktors über Items,
+also der Mittelwert der quadrierten Einträge der $k$-ten *Spalte* der
 transformierten Faktorladungsmatrix.
-Für jeden Faktor $j = 1,...,k$ kann dann die Summe der quadrierten
-Mittelwertsabweichungen
-der quadrierten Faktorladungen geschrieben werden als
-\begin{equation}\label{eq:sql_j}
-\mbox{SQL}_j
-= \sum_{i=1}^m \left(s_{ij} - \bar{s}_j \right)^2
-= \sum_{i=1}^m \ell_{ij}^4 - \frac{1}{m}\left(\sum_{i=1}^m \ell_{ij}^2\right)^2.
+Für jeden Faktor $k = 1,\ldots,p$ kann dann die Summe der quadrierten
+Mittelwertsabweichungen der quadrierten Faktorladungen geschrieben werden als
+\begin{equation}\label{eq:sql_k}
+\mathrm{SQL}_k
+= \sum_{j=1}^m \left(s_{jk} - \bar{s}_k \right)^2
+= \sum_{j=1}^m \ell_{jk}^4 - \frac{1}{m}\left(\sum_{j=1}^m \ell_{jk}^2\right)^2.
 \end{equation}
 Dann gilt aber
 \begin{equation}
 \varphi(M)
-= \sum_{j=1}^k \mbox{SQL}_j
-= \sum_{j=1}^k \left(\sum_{i=1}^m \ell_{ij}^4 - \frac{1}{m}\left(\sum_{i=1}^m \ell_{ij}^2\right)^2\right)
+= \sum_{k=1}^p \mathrm{SQL}_k
+= \sum_{k=1}^p \left(\sum_{j=1}^m \ell_{jk}^4 - \frac{1}{m}\left(\sum_{j=1}^m \ell_{jk}^2\right)^2\right)
 = m\phi(M).
 \end{equation}
 Dabei ist $\phi$ die Orthomaxzielfunktion mit $w := 1$. Da $m > 0$ gilt,
-besitzen $\varphi$ und $\phi$ unter der Nebenbedingung $M^TM = I_k$ dieselben
+besitzen $\varphi$ und $\phi$ unter der Nebenbedingung $M^TM = I_p$ dieselben
 Maximierer.
 
 
@@ -3025,190 +3089,24 @@ Maximierer.
 \vspace{2mm}
 \underline{Beweis}
 
-Gleichung \eqref{eq:sql_j} ergibt sich dabei schließlich durch
+Gleichung \eqref{eq:sql_k} ergibt sich dabei schließlich durch
 \begingroup
 \setlength{\jot}{0pt}
-\begin{align}
+\begin{equation}
 \begin{split}
-\mbox{SQL}_j
-& = \sum_{i=1}^m \left(s_{ij} - \bar{s}_j \right)^2 \\
-& = \sum_{i=1}^m \left(s_{ij}^2 - 2s_{ij}\bar{s}_j + \bar{s}_j^2 \right) \\
-& = \sum_{i=1}^m s_{ij}^2 - 2\bar{s}_j\sum_{i=1}^ms_{ij} + \sum_{i=1}^m\bar{s}_j^2 \\
-& = \sum_{i=1}^m s_{ij}^2 - 2\bar{s}_jm\bar{s}_j + m\bar{s}_j^2 \\
-& = \sum_{i=1}^m s_{ij}^2 - 2m\bar{s}_j^2 + m\bar{s}_j^2 \\
-& = \sum_{i=1}^m s_{ij}^2 - m\bar{s}_j^2 \\
-& = \sum_{i=1}^m s_{ij}^2 - m\left( \frac{1}{m}\sum_{i=1}^m s_{ij}\right)^2 \\
-& = \sum_{i=1}^m s_{ij}^2 - \frac{m}{m^2}\left(\sum_{i=1}^m s_{ij}\right)^2 \\
-& = \sum_{i=1}^m \ell_{ij}^4 - \frac{1}{m}\left(\sum_{i=1}^m \ell_{ij}^2\right)^2 \\
+\mathrm{SQL}_k
+& = \sum_{j=1}^m \left(s_{jk} - \bar{s}_k \right)^2 \\
+& = \sum_{j=1}^m \left(s_{jk}^2 - 2s_{jk}\bar{s}_k + \bar{s}_k^2 \right) \\
+& = \sum_{j=1}^m s_{jk}^2 - 2\bar{s}_k\sum_{j=1}^ms_{jk} + \sum_{j=1}^m\bar{s}_k^2 \\
+& = \sum_{j=1}^m s_{jk}^2 - 2\bar{s}_km\bar{s}_k + m\bar{s}_k^2 \\
+& = \sum_{j=1}^m s_{jk}^2 - 2m\bar{s}_k^2 + m\bar{s}_k^2 \\
+& = \sum_{j=1}^m s_{jk}^2 - m\bar{s}_k^2 \\
+& = \sum_{j=1}^m s_{jk}^2 - m\left( \frac{1}{m}\sum_{j=1}^m s_{jk}\right)^2 \\
+& = \sum_{j=1}^m s_{jk}^2 - \frac{m}{m^2}\left(\sum_{j=1}^m s_{jk}\right)^2 \\
+& = \sum_{j=1}^m \ell_{jk}^4 - \frac{1}{m}\left(\sum_{j=1}^m \ell_{jk}^2\right)^2 \\
 \end{split}
-\end{align}
+\end{equation}
 \endgroup
-
-
-# Modellinterpretation
-\small
-Beispiel zur Varimaxzielfunktion
-
-Für $m=3$, $k=2$ betrachten wir die bereits zeilenweise normierte Ladungsmatrix
-und eine Rotation um den Winkel $\theta$:
-\begin{equation}
-\hat L=\begin{pmatrix}1&0\\1&0\\0&1\end{pmatrix},\qquad
-M_\theta=\begin{pmatrix}c&-s\\s&c\end{pmatrix},\qquad
-c=\cos\theta,\quad s=\sin\theta.
-\end{equation}
-Die rotierte Ladungsmatrix ist
-\begin{equation}
-\hat{L}_{M_\theta}=\hat L M_\theta=\begin{pmatrix}c&-s\\c&-s\\s&c\end{pmatrix}.
-\end{equation}
-Einsetzen in die Varimaxzielfunktion ergibt
-\begin{equation}
-\begin{aligned}
-\phi(M_\theta)
-&=c^4+s^4-\frac19\big((2c^2+s^2)^2+(2s^2+c^2)^2\big)\\
-&=\frac49-\frac{16}{9}c^2s^2=\frac49\cos^2(2\theta).
-\end{aligned}
-\end{equation}
-
-* Maxima liegen bei $\theta=r\pi/2$ , $r\in\mathbb Z$ : Jedes Item lädt auf
-  genau einen Faktor.
-* Bei $\theta=\pi/4$ sind die quadrierten Ladungen jeder Spalte gleich. Die
-  Zielfunktion ist null.
-* Das Beispiel veranschaulicht die Präferenz für Einfachstruktur. Varimax
-  garantiert keine Nullladungen für beliebige Daten.
-* Die **R**-Funktion `varimax()` optimiert das Kriterium numerisch.
-
-
-# Modellinterpretation
-\footnotesize
-Varimax als Optimierungsproblem mit Nebenbedingungen
-
-Für eine gegebene Ladungsmatrix $\hat L$ und $Z:=\hat LM$ lautet das
-Optimierungsproblem
-\begin{equation}\label{eq:max}
-\max_{M^TM=I_k}\phi(M),\qquad
-\phi(M)=\sum_{j=1}^k\left(\sum_{i=1}^m z_{ij}^4-
-\frac1m\left(\sum_{i=1}^m z_{ij}^2\right)^2\right).
-\end{equation}
-Mit elementweisem Potenzieren und
-\begin{equation}
-D_M=\operatorname{diag}\left(\sum_i z_{i1}^2,\ldots,\sum_i z_{ik}^2\right)
-\end{equation}
-ergibt Differenzieren nach $M$
-\begin{equation}
-\nabla_M\phi(M)=4\hat L^T\left(Z^{\circ3}-\frac1mZD_M\right)=:4B_M.
-\end{equation}
-Die notwendige Stationaritätsbedingung mit orthogonaler Nebenbedingung ist
-\begin{equation}\label{eq:MAB}
-B_M=MA_M\quad\text{für eine symmetrische Multiplikatormatrix }A_M.
-\end{equation}
-Diese Bedingung allein garantiert kein globales Maximum.
-
-# Modellinterpretation
-\footnotesize
-Der SVD-Schritt des Varimax-Algorithmus
-
-Für eine im aktuellen Iterationsschritt festgehaltene Matrix $B$ betrachtet
-man das orthogonale Teilproblem
-\begin{equation}
-\max_{M^TM=I_k}\operatorname{tr}(M^TB).
-\end{equation}
-Sei $B=UDV^T$ eine Singulärwertzerlegung mit $d_j\geq0$.
-Dann ist
-\begin{equation}
-M_*=UV^T
-\end{equation}
-eine Lösung des Teilproblems. Diese Lösung gilt auch, wenn $B$ singulär ist.
-
-Bemerkungen
-
-* Der Algorithmus berechnet $B$ aus den aktuellen Ladungen und wiederholt diesen Schritt.
-* Im Verfahren mit Kaiser-Normalisierung wird zunächst $\hat L_N=N\hat L$ verwendet.
-* Die SVD löst das angegebene Teilproblem; sie beweist kein globales Maximum der Varimax-Zielfunktion.
-* Die Theorie der SVD steht in
-\defref{def:singulaerwertzerlegung} und \thmref{thm:svd-eigenanalyse}.
-
-# Modellinterpretation
-\footnotesize
-\underline{Beweis des SVD-Schritts}
-
-Für orthogonales $M$ ist auch $W:=V^TM^TU$ orthogonal. Mit der zyklischen
-Invarianz der Spur gilt
-\begin{align}
-\operatorname{tr}(M^TB)
-&=\operatorname{tr}(M^TUDV^T)\\
-&=\operatorname{tr}(V^TM^TUD)\\
-&=\operatorname{tr}(WD)\\
-&=\sum_{j=1}^k w_{jj}d_j\\
-&\leq\sum_{j=1}^k d_j.
-\end{align}
-Die Ungleichung folgt aus $w_{jj}\leq1$ und $d_j\geq0$.
-Für $M_*=UV^T$ ist $W=I_k$; die obere Schranke wird also erreicht.
-$\hfill\Box$
-
-Die gleiche Lösung minimiert auch
-\begin{equation}
-\|M-B\|_F^2=k+\|B\|_F^2-2\operatorname{tr}(M^TB)
-\end{equation}
-unter $M^TM=I_k$.
-
-# Modellinterpretation
-\footnotesize
-\begin{definition}[\texttt{varimax()}-Algorithmus]\label{def:varimax-algorithmus}
-Gegeben sei $\hat L\in\mathbb R^{m\times k}$ mit von null verschiedenen Zeilen.
-
-\underline{Initialisierung (Kaiser-Normalisierung)}
-\begin{equation}
-N:=\operatorname{diag}\left(\|\hat L_{1,:}\|^{-1},\ldots,\|\hat L_{m,:}\|^{-1}\right),
-\qquad \hat L_N:=N\hat L,\qquad M^{(0)}:=I_k,\quad d^{(0)}:=0.
-\end{equation}
-Wähle $\varepsilon>0$. Für $i=1,\ldots,1000$:
-\begin{itemize}
-\item[(S1)] Setze $Z^{(i)}:=\hat L_N M^{(i-1)}$ und
-$D^{(i)}:=\operatorname{diag}\big(\sum_j(z^{(i)}_{j1})^2,\ldots,\sum_j(z^{(i)}_{jk})^2\big)$.
-\item[(S2)] Setze $B^{(i)}:=\hat L_N^T\big((Z^{(i)})^{\circ3}-\frac1m Z^{(i)}D^{(i)}\big)$.
-\item[(S3)] Berechne $B^{(i)}=U^{(i)}\Delta^{(i)}V^{(i)^T}$ mittels SVD.
-\item[(S4)] Setze $M^{(i)}:=U^{(i)}V^{(i)^T}$ und $d^{(i)}:=\operatorname{tr}(\Delta^{(i)})$.
-\item[(S5)] Beende die Iteration, wenn $d^{(i)}<d^{(i-1)}(1+\varepsilon)$.
-\end{itemize}
-
-\underline{Finalisierung}
-
-Für den letzten berechneten Index $t$ erhält man
-\begin{equation}
-\hat L_{NM}:=\hat L_N M^{(t)},\qquad
-\hat L_M:=N^{-1}\hat L_{NM}=\hat L M^{(t)}.
-\end{equation}
-\end{definition}
-
-# Modellinterpretation
-\footnotesize
-Erläuterung des Varimax-Algorithmus
-
-\textit{Normalisierung.}
-Kaiser-Normalisierung bringt jede Zeile von $\hat L$ auf die euklidische Einheitslänge.
-Die Zielfunktion wird so für zeilenweise normierte Ladungen optimiert.
-Ohne Normalisierung setzt man $N=I_m$. Nullzeilen müssen vor einer Normalisierung
-gesondert behandelt werden.
-
-\vspace{2mm}
-\textit{Iterationsschritt.}
-Aus der aktuellen rotierten Matrix $Z^{(i)}$ wird die Matrix $B^{(i)}$ berechnet.
-Die SVD liefert mit $M^{(i)}=U^{(i)}V^{(i)^T}$ eine orthogonale Matrix, die das
-Teilproblem $\max_{M^TM=I_k}\operatorname{tr}(M^TB^{(i)})$ löst.
-Die elementweise dritte Potenz und die Spaltensummen in $D^{(i)}$ stammen
-aus dem Gradienten der Varimaxzielfunktion. Der Beweis des SVD-Schritts steht auf den vorangehenden Folien.
-
-\vspace{2mm}
-\textit{Abbruch und Rücktransformation.}
-Die Summe der Singulärwerte $d^{(i)}$ dient als Konvergenzkriterium.
-Nach der letzten Iteration wird die Normalisierung rückgängig gemacht.
-Die endgültige Lösung ist deshalb eine orthogonale Rotation der ursprünglichen
-Ladungsmatrix. Konvergenz des Algorithmus allein beweist kein globales Maximum.
-
-\vspace{2mm}
-\scriptsize
-Zur Normalisierung und ihrer Diskussion siehe @kaiser1958, @kaiser1970, @kaiser1974 und @rohe2023.
-
 
 
 # Modellinterpretation
@@ -3223,18 +3121,23 @@ Anwendungsbeispiel
 $\Rightarrow$ Hauptkomponentenschätzung
 \fontsize{4.5}{5.4}\selectfont
 \vspace{1mm}
-```{r, echo = TRUE, eval = FALSE, include = FALSE}
-YT                = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))    # Transponierte Datenmatrix (n x m)
-m                 = ncol(YT)                                          # Datendimension
-n                 = nrow(YT)                                          # Beobachtungsanzahl
-k                 = 2                                                 # Faktoranzahl
-C                 = cov(YT)                                           # Stichprobenkovarianzmatrix
-EA                = eigen(C)                                          # Eigenanalyse von C
-lambda_k          = EA$values[1:k]                                    # k größte Eigenwerte von C
-Q_k               = EA$vectors[,1:k]                                  # Zugehörige Eigenvektoren
-L_hat             = Q_k %*% diag(sqrt(lambda_k))                      # Hauptkomponentenschätzer
-D                 = diag(ifelse(colSums(L_hat) < 0, -1, 1))           # Einheitliche Vorzeichen
-L_hat             = L_hat %*% D                                       # Vorzeichenfinalisierung
+```{r, echo = TRUE, eval = TRUE}
+# Daten und Stichprobenkovarianzmatrix
+YT       = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))     # Transponierte Datenmatrix (n x m)
+m        = ncol(YT)                                           # Datendimension
+n        = nrow(YT)                                           # Beobachtungsanzahl
+p        = 2                                                  # Faktoranzahl
+C        = cov(YT)                                            # Stichprobenkovarianzmatrix
+
+# Hauptkomponentenschätzung
+EA       = eigen(C)                                           # Eigenanalyse von C
+lambda_p = EA$values[1:p]                                     # p größte Eigenwerte von C
+Q_p      = EA$vectors[,1:p]                                   # Zugehörige Eigenvektoren
+L_hat    = Q_p %*% diag(sqrt(lambda_p))                       # Hauptkomponentenschätzer
+
+# Vorzeichenfinalisierung
+D        = diag(ifelse(colSums(L_hat) < 0, -1, 1))            # Einheitliche Vorzeichen
+L_hat    = L_hat %*% D                                        # Vorzeichenfinalisierung
 ```
 
 
@@ -3265,8 +3168,8 @@ NaN,
 NaN,
 xlim        = c(-1.5,1.5),
 ylim        = c(-1.5,1.5),
-xlab        = TeX("$\\hat{L}_{i,1}$"),
-ylab        = TeX("$\\hat{L}_{i,2}$"),
+xlab        = TeX("$\\hat{l}_{j1}$"),
+ylab        = TeX("$\\hat{l}_{j2}$"),
 main        = "",
 axes        = F)
 for(c in 1:length(cluster)){
@@ -3295,7 +3198,7 @@ Anwendungsbeispiel
 
 $\Rightarrow$ Visualisierung der geschätzten Faktorladungen zu jedem Item
 
-```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat.pdf")
 ```
 
@@ -3311,19 +3214,19 @@ $\Rightarrow$ Visualisierung der geschätzten Faktorladungen zu jedem Item
 \vspace{2mm}
 
 \textcolor{red}{Zeilen von $\hat{L}$ mit $\bullet$ ("Affektiver Faktor")}
-```{r, eval = FALSE, include = FALSE}
+```{r}
 items             = colnames(YT)
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[1]]]
 ```
 \footnotesize
 \textcolor{blue}{Zeilen von $\hat{L}$ mit $\bullet$ ("Kognitiver Faktor")}
-```{r, eval = FALSE, include = FALSE}
+```{r}
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[2]]]
 ```
 \textcolor{black}{Zeilen von $\hat{L}$ mit $\bullet$}
-```{r, eval = FALSE, include = FALSE}
+```{r}
 cluster           = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
 items[cluster[[3]]]
 ```
@@ -3336,33 +3239,19 @@ Anwendungsbeispiel
 \footnotesize
 "Hauptkomponentenschätzung mit anschließender Varimaxrotation"
 
-$\Rightarrow$ Implementierung des `varimax()`-Algorithmus für $\hat{L}$
+$\Rightarrow$ Varimaxrotation mit der **R**-Funktion `varimax()`
 
-Die Varimaxrotation erfolgt mit Kaiser-Normalisierung, also nach Normierung
-der Ladungszeilen auf Einheitslänge.
+Die Spalten von $M$ bilden die neue Orthonormalbasis. Für die rotierten
+Ladungen gilt $\hat L_M=\hat L M$.
 
-\fontsize{4.5}{5.4}\selectfont
 \vspace{2mm}
-```{r, echo = T,  eval = FALSE, include = FALSE}
-N                 = solve(diag(sqrt(diag(L_hat %*% t(L_hat)))))      # Zeilennormalisierende Matrix
-L_hat_N           = N %*% L_hat                                      # Zeilennormalisierter Faktorladungsmatrixschätzer
-m                 = nrow(L_hat_N)                                    # Zeilenanzahl
-k                 = ncol(L_hat_N)                                    # Spaltenanzahl
-Mi                = diag(k)                                          # Orthonormalbasismatrixinitialisierung
-d                 = 0                                                # Konvergenzvariableninitialisierung
-eps               = 1e-05                                            # Konvergenzkriterium (change factor)
-for (i in 1L:1000L){                                                 # Iterationen
-    L_hat_Mi      = L_hat_N %*% Mi                                   # Rotierte, normalisierte Faktorladungen
-    Ci            = L_hat_Mi^3                                       # C^{(i)}
-    Di            = diag(drop(rep(1, m) %*% L_hat_Mi^2))             # D^{(i)}
-    Bi            = t(L_hat_N) %*% (Ci - (1/m) * L_hat_Mi %*% Di)    # B^{(i)}
-    UDVi          = svd(Bi)                                          # Singulärwertzerlegung von B^{(i)}
-    Mi            = UDVi$u %*% t(UDVi$v)                             # Orthonormalbasismatrix Update M^{(i)}
-    dd            = sum(UDVi$d)                                      # Konvergenzkriterium Update
-    if (dd < d * (1 + eps)){break}                                   # Konvergenztest
-    d             = dd}                                              # Konvergenzvariablen Update
-L_hat_NM          = L_hat_N %*% Mi                                   # Transformierter Faktorladungsmatrixschätzer
-L_hat_M           = solve(N) %*% L_hat_NM                            # Aufhebung der Zeilennormalisierung
+\scriptsize
+```{r, echo = TRUE, eval = TRUE}
+rotation = varimax(L_hat)                  # Varimaxrotation mit Kaiser-Normalisierung
+M        = rotation$rotmat                 # Orthogonale Transformationsmatrix
+L_hat_M  = unclass(rotation$loadings)      # Rotierte Faktorladungen
+
+round(M, 3)
 ```
 
 # Modellinterpretation
@@ -3395,14 +3284,13 @@ font.main   = 1,
 cex         = 1,
 cex.main    = 1.5,
 mar         = c(5,5,3,1))
-M           = Mi
 plot(
 NaN,
 NaN,
 xlim        = c(-1.5,1.5),
 ylim        = c(-1.5,1.5),
-xlab        = TeX("$\\hat{L}_{i,1}$"),
-ylab        = TeX("$\\hat{L}_{i,2}$"),
+xlab        = TeX("$\\hat{l}_{j1}$"),
+ylab        = TeX("$\\hat{l}_{j2}$"),
 main        = "",
 axes        = F)
 for(c in 1:length(cluster)){
@@ -3438,7 +3326,7 @@ length      = .1,
 col         = "gray")
 dev.off()
 ```
-```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat-varimax-basis.pdf")
 ```
 
@@ -3453,8 +3341,8 @@ $\Rightarrow$ Faktorladungen bezüglich der Varimax-Basisvektoren (\textcolor{gr
 
 ```{r, eval = FALSE, echo = F, include = FALSE}
 library(latex2exp)
-pdf(
-file        = "4-Abbildungen/gdt-4-L-hat-varimax-system.pdf",
+cairo_pdf(
+filename    = "4-Abbildungen/gdt-4-L-hat-varimax-system.pdf",
 width       = 5,
 height      = 5)
 par(
@@ -3471,14 +3359,13 @@ font.main   = 1,
 cex         = 1,
 cex.main    = 1.5,
 mar         = c(5,5,3,1))
-M           = Mi
 plot(
 NaN,
 NaN,
 xlim        = c(-1.5,1.5),
 ylim        = c(-1.5,1.5),
-xlab        = TeX("$(\\hat{L}_M)_{i,1}$"),
-ylab        = TeX("$(\\hat{L}_M)_{i,2}$"),
+xlab        = TeX("$\\ell_{j1}$"),
+ylab        = TeX("$\\ell_{j2}$"),
 main        = "",
 axes        = F)
 for(c in 1:length(cluster)){
@@ -3494,12 +3381,12 @@ for(c in 1:length(cluster)){
 grid()
 axis(1, pos=0)
 axis(2, pos=0)
-M           = diag(2)
+I_2         = diag(2)
 arrows(
 x0          = 0,
 y0          = 0,
-x1          = M[1,1],
-y1          = M[2,1],
+x1          = I_2[1,1],
+y1          = I_2[2,1],
 lwd          = 2,
 angle       = 30,
 length      = .1,
@@ -3507,15 +3394,15 @@ col         = "gray")
 arrows(
 x0          = 0,
 y0          = 0,
-x1          = M[1,2],
-y1          = M[2,2],
+x1          = I_2[1,2],
+y1          = I_2[2,2],
 lwd          = 2,
 angle       = 30,
 length      = .1,
 col         = "gray")
 dev.off()
 ```
-```{r, echo = FALSE, out.width = "55%", fig.align = "center", eval = FALSE, include = FALSE}
+```{r, echo = FALSE, out.width = "55%", fig.align = "center"}
 knitr::include_graphics("4-Abbildungen/gdt-4-L-hat-varimax-system.pdf")
 ```
 
@@ -3532,16 +3419,22 @@ $\Rightarrow$ Durchführung mithilfe des `psych`-Pakets (@revelle2024)
 \vspace{1mm}
 \setstretch{1.6}
 
-```{r, echo = TRUE, eval = FALSE, include = FALSE}
+```{r, echo = TRUE, eval = TRUE}
+# R-Paket
 library(psych)
-YT                = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))    # Transponierte Datenmatrix (n x m)
-C                 = cov(YT)                                           # Stichprobenkovarianzmatrix
-res               = principal(                                        # Hauptkomponentenschätzung
-    C,                                                                # Kovarianzmatrix der Items
-    nfactors      = 2,                                                # Anzahl an Faktoren
-    rotate        = "varimax",                                        # Anschließende Varimaxrotation
-    covar         = TRUE)                                             # Kovarianzmatrix verwenden
-L_hat_psych       = res$loadings                                      # Rotierter Faktorladungsmatrixschätzer
+
+# Daten und Stichprobenkovarianzmatrix
+YT          = as.matrix(read.csv("4-Daten/4-fa-keller.csv"))
+C           = cov(YT)
+
+# Hauptkomponentenschätzung mit Varimaxrotation
+res         = principal(
+C,                          # Stichprobenkovarianzmatrix
+nfactors    = 2,            # Faktoranzahl
+rotate      = "varimax",    # Anschließende Varimaxrotation
+covar       = TRUE)         # Kovarianzmatrix verwenden
+
+L_hat_psych = res$loadings  # Rotierter Faktorladungsmatrixschätzer
 ```
 
 # Modellinterpretation
@@ -3551,16 +3444,16 @@ Anwendungsbeispiel
 \footnotesize
 "Hauptkomponentenschätzung mit anschließender Varimaxrotation"
 
-$\Rightarrow$ Durchführung mit Standardcode
+$\Rightarrow$ Durchführung mit `varimax()`
 \setstretch{1}
 \vspace{1mm}
 \tiny
 
-```{r, echo = F, eval = FALSE, include = FALSE}
+```{r, echo = F}
 rownames(L_hat_M) = items
 ```
 
-```{r, echo = TRUE, eval = FALSE, include = FALSE}
+```{r, echo = TRUE}
 round(L_hat_M,2)
 ```
 
@@ -3576,11 +3469,9 @@ $\Rightarrow$ Durchführung mit `psych`
 \vspace{1mm}
 \tiny
 
-```{r, echo = TRUE, eval = FALSE, include = FALSE}
+```{r, echo = TRUE}
 round(L_hat_psych[,1:2],2)
 ```
-
--->
 
 #
 \vfill
@@ -3672,22 +3563,27 @@ Modellinterpretation
 1. Erläutern Sie die Motivation und das Vorgehen des Scree-Tests zur Bestimmung
    der Faktoranzahl.
 
-<!--
 1. Erläutern Sie die Motivation für Faktorenrotationen im Kontext
    exploratorischer Faktorenanalysen.
+
 1. Erläutern Sie den Begriff der Einfachstruktur einer Faktorladungsmatrix.
-1. Geben Sie das Theorem zum Begriff der Orthonormalbasis wieder.
+
+1. Geben Sie die Definition des Begriffs der Orthonormalbasis wieder.
+
 1. Geben Sie die Definition des Begriffs des Orthomaxverfahrens wieder.
+
 1. Erläutern Sie die Motivation und die technische Umsetzung von
    Orthomaxverfahren.
+
 1. Geben Sie die Definition der Orthomaxzielfunktion wieder.
+
 1. Geben Sie das Theorem zur Varimaxzielfunktion wieder.
+
+<!--
 1. Erläutern Sie die Idee der iterierten Hauptachsenfaktorisierung und geben Sie
    ihren Algorithmus an.
 1. Vergleichen Sie die Diagonalbehandlung bei Hauptkomponentenschätzung und
    Hauptachsenfaktorisierung.
-1. Leiten Sie den SVD-Schritt des Varimax-Algorithmus als Lösung eines
-   orthogonalen Teilproblems her.
 -->
 
 
@@ -4205,7 +4101,6 @@ Bemerkungen
 * Die Matrix muss weder quadratisch noch symmetrisch sein.
 * Die Anzahl positiver Singulärwerte ist der Rang von $A$.
 * `svd(A)` liefert in **R** die Singulärwerte und die zugehörigen Singulärvektoren.
-* Der Varimax-Algorithmus verwendet diese Zerlegung in jedem Iterationsschritt.
 
 \scriptsize
 Siehe auch @strang2009.
